@@ -57,6 +57,7 @@ A blank value, `awaiting interview`, `to confirm`, `{{to confirm}}`, or `TODO / 
 - **Never skip hooks.** Do not pass `--no-verify`. If the finish hook fails, fix the version files or the lock, commit those files, and finish again.
 - **Never finish** when a version file is not `<semver>`, when a `package-lock.json` root version this run set is not `<semver>`, or when the lock refresh still produces a diff.
 - **If finish fails halfway, stop and report.** Name the branches, the tag, and whether each exists on origin. Do not push, reset, delete, or move a tag to recover.
+- **If a step fails or the person stops before finish, clean up a release branch that was never pushed.** This applies only after `git flow release start` and before `git flow release finish` has begun. Confirm the branch was never pushed with `git ls-remote --heads origin "refs/heads/<release prefix><semver>"`. An empty result means it was never pushed. Restore the touched version files and lockfiles with `git restore --staged --worktree` on those paths only. Check out the integration branch. Delete the local release branch with `git branch -D <release prefix><semver>`. Report the paths restored, the branch checked out, and the branch deleted. Do not delete anything on origin. Do not touch any other dirty file. If another dirty path blocks the checkout, stop and report. Do not restore that path. If the remote ref exists, do not restore, do not delete the local branch, and stop and report the ref. Once `git flow release finish` has started, do not run this cleanup. The halfway rule above still applies.
 - **Commit only the version files,** the `package-lock.json` beside a bumped `package.json`, the lockfiles the refresh changed, and the notes file when Notes surface is a path in the repo. Nothing else.
 - **Do not deploy.** Do not publish a hosting release, press a deploy button, or run a deploy workflow.
 
@@ -124,6 +125,8 @@ When Notes surface is `annotated tag`, a person reads `git show <tag>`. When it 
 
 Copy this list into the todo list. A skipped step stays, with a `skip:` reason.
 
+If a step fails or the person stops after `git flow release start` and before `git flow release finish` has begun, apply the cleanup in [Hard rules](#hard-rules) when the release branch was never pushed. Report what was cleaned.
+
 - [ ] Release slot read. Unanswered bullets asked once and written back
 - [ ] Semver confirmed with a structured question
 - [ ] Integration branch clean, fetched, and matching origin
@@ -167,4 +170,6 @@ Copy this list into the todo list. A skipped step stays, with a `skip:` reason.
 
 ## Stop
 
-The playbook is complete when the tag and the release merge are on `origin/<production branch>`, the integration branch has the back-merge from `<production branch>`, and the person has been told they deploy. It is also complete when it stopped because the slot was unanswered, the proposed version was equal to or lower than a current version, the drafted release notes are empty, `git-flow-next` was missing or did not match, a hook or lock check failed, or finish failed halfway. It is not complete if a deploy was started, a hook was skipped, or a tag was left only on the integration branch without that being reported.
+The playbook is complete when the tag and the release merge are on `origin/<production branch>`, the integration branch has the back-merge from `<production branch>`, and the person has been told they deploy. It is also complete when it stopped because the slot was unanswered, the proposed version was equal to or lower than a current version, the drafted release notes are empty, `git-flow-next` was missing or did not match, a hook or lock check failed, or finish failed halfway. It is also complete when a step failed or the person stopped after `git flow release start` and before `git flow release finish` had begun, and the cleanup in [Hard rules](#hard-rules) was reported, or that cleanup was skipped because the release branch had been pushed and that was reported. It is not complete if a deploy was started, a hook was skipped, a tag was left only on the integration branch without that being reported, or a local release branch or touched version or lock files were left after a failure before finish without that cleanup being reported.
+
+When that cleanup runs, restore only the touched version files and lockfiles with `git restore --staged --worktree` on those paths. Check out the integration branch. Delete the local release branch with `git branch -D <release prefix><semver>`. Report what was cleaned. Do not delete anything on origin. Do not touch any other dirty file. Do not run that cleanup once `git flow release finish` has started. The halfway rule in [Hard rules](#hard-rules) still applies.
