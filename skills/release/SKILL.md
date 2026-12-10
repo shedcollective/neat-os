@@ -55,9 +55,9 @@ A blank value, `awaiting interview`, `to confirm`, `{{to confirm}}`, or `TODO / 
 - **The tag lands on the production branch.** After finish, the tag commit and the release merge are reachable from `origin/<production branch>`. A tag that exists only on the integration branch is not a release. The default branch is often that integration branch, so a tag or a published release that does not name the production branch lands there instead. Verify. Then stop.
 - **Never force-push** the production branch or the integration branch. Finish with `git flow release finish <semver> --tag --messagefile /tmp/release-notes-<semver>.txt --push`. In `git-flow-next`, `-f` means `--force` and `-p` is not push. Never pass `-f`. Always pass `--tag --messagefile <file> --push`.
 - **Never skip hooks.** Do not pass `--no-verify`. If the finish hook fails, fix the version files or the lock, commit those files, and finish again.
-- **Never finish** when a version file is not `<semver>`, or when the lock refresh still produces a diff.
+- **Never finish** when a version file is not `<semver>`, when a `package-lock.json` root version this run set is not `<semver>`, or when the lock refresh still produces a diff.
 - **If finish fails halfway, stop and report.** Name the branches, the tag, and whether each exists on origin. Do not push, reset, delete, or move a tag to recover.
-- **Commit only the version files,** the lockfiles the refresh changed, and the notes file when Notes surface is a path in the repo. Nothing else.
+- **Commit only the version files,** the `package-lock.json` beside a bumped `package.json`, the lockfiles the refresh changed, and the notes file when Notes surface is a path in the repo. Nothing else.
 - **Do not deploy.** Do not publish a hosting release, press a deploy button, or run a deploy workflow.
 
 ## Preconditions
@@ -71,7 +71,7 @@ Check these before `git flow release start`. Fetch first so the tag and the remo
 
 ## Version files
 
-Bump only the paths in Version files. Do not bump a manifest the slot does not name.
+Bump only the paths in Version files, and the root version in a `package-lock.json` that sits beside a bumped `package.json`. Do not bump a manifest the slot does not name. Do not write a version into any other lockfile.
 
 For `composer.json` and `package.json`, read and write with `jq`, and only the top-level `version` key. Do not match a nested `version`. If `jq` is missing, or the file is not JSON, abort and report. Do not edit the file by hand or with a search that can hit another key.
 
@@ -81,6 +81,14 @@ jq --arg v '<semver>' '.version = $v' composer.json
 ```
 
 Write the `jq` result back over the same file. `.version = $v` sets that one key.
+
+When `package.json` is a Version file and `package-lock.json` sits in the same directory, set that lockfile's top-level `version` to the semver with `jq`. Also set `.packages[""].version` when that key already exists. Do not create that key. Do not set `version` on any other entry under `.packages`. If `jq` is missing, or the file is not JSON, abort and report. Do not edit the file by hand or with a search that can hit another key. Do not create `package-lock.json` when it is absent. `yarn.lock` and `pnpm-lock.yaml` carry no root project version. There is nothing to bump in those files. Do not create a lockfile. If that directory has two JavaScript lockfiles, stop and report ([conventions/lockfile.md](../../conventions/lockfile.md)).
+
+```bash
+jq --arg v '<semver>' '.version = $v | if ((.packages[""] // null) | type) == "object" and (.packages[""] | has("version")) then .packages[""].version = $v else . end' package-lock.json
+```
+
+Write that `jq` result back over the same file. The `.version = $v` assignment sets the top-level key. The `if` sets `.packages[""].version` only when that key is already present.
 
 When Lock refresh is not `none`, run it after the bump. Composer is `composer update --lock --no-scripts`, or the slot's command when that command updates the lock only and passes `--no-scripts`. If the slot's Composer command lacks `--lock` or `--no-scripts`, abort and report. Do not run it. When Compose service is not `none`, run the command with `docker compose exec <service>` (or `docker-compose exec <service>` when the Agent Guide starts that way). `<service>` is the Compose service bullet. If the slot's command already execs into a container, the service it names must be that bullet. A container id is an abort. If it changes a file that is not a lockfile beside one of those manifests, stop and report. Do not commit that file ([conventions/lockfile.md](../../conventions/lockfile.md)).
 
@@ -121,10 +129,10 @@ Copy this list into the todo list. A skipped step stays, with a `skip:` reason.
 - [ ] Integration branch clean, fetched, and matching origin
 - [ ] `git-flow-next` config matches the slot. Hook install has run when a hook is named
 - [ ] `git flow release start <semver>`
-- [ ] Version files bumped. Lock refresh has run when it is not `none`
+- [ ] Version files bumped, including the `package-lock.json` root version when that file sits beside a bumped `package.json`. Lock refresh has run when it is not `none`
 - [ ] Only those files committed
 - [ ] Notes drafted and approved with a structured question
-- [ ] Versions still match, and the lock refresh produces no diff
+- [ ] Versions still match, including that `package-lock.json` when this run set it, and the lock refresh produces no diff
 - [ ] `git flow release finish <semver> --tag --messagefile /tmp/release-notes-<semver>.txt --push`
 - [ ] Tag and release merge verified on the production branch, and the back-merge verified on the integration branch
 - [ ] Stop. The person deploys
@@ -135,11 +143,11 @@ Copy this list into the todo list. A skipped step stays, with a `skip:` reason.
 
 3. **Check preconditions.** Apply [Preconditions](#preconditions). Then `git flow release start <semver>`.
 
-4. **Bump and lock.** Set each JSON version with `jq`, top-level `.version` only. Run Lock refresh when it is not `none`, as [Version files](#version-files) describes (`composer update --lock --no-scripts` for Composer, in the configured Compose service when there is one). Commit only the files [Hard rules](#hard-rules) allow. Subject: `chore: update version to <semver>`. The body lists the paths. Add a ticket key only when the person gave one for this release.
+4. **Bump and lock.** Set each JSON version with `jq`, top-level `.version` only. Run Lock refresh when it is not `none`, as [Version files](#version-files) describes (`composer update --lock --no-scripts` for Composer, in the configured Compose service when there is one). When `package-lock.json` sits beside a bumped `package.json`, set its root version as [Version files](#version-files) describes. Do that after Lock refresh when a refresh ran, so the committed lock does not keep the previous root version. Commit only the files [Hard rules](#hard-rules) allow, including that `package-lock.json`. Subject: `chore: update version to <semver>`. The body lists the paths. Add a ticket key only when the person gave one for this release.
 
 5. **Draft the notes and wait.** Build the list in [Notes list](#notes-list). If the drafted release notes are empty, abort and report. Otherwise ask with a structured question. On approval, write the text to a temp file outside the repo (for example `/tmp/release-notes-<semver>.txt`). When Notes surface is a path, write that file too and commit it with the version files if it is still uncommitted. Accept the default merge subjects.
 
-6. **Finish.** Assert each JSON version with `jq -r '.version'` and confirm it is `<semver>`. That read is the top-level key only. Re-run Lock refresh when it is not `none`. If it produces a diff, do not finish. Commit the lock only when the diff is confined to the expected lockfiles, then check again. Then:
+6. **Finish.** Assert each JSON version with `jq -r '.version'` and confirm it is `<semver>`. That read is the top-level key only. When this run set a `package-lock.json` root version, assert `jq -r '.version'` on that file, and assert `jq -r '.packages[""].version'` when that key exists. Each of those values must equal `<semver>`. Re-run Lock refresh when it is not `none`. If it produces a diff, do not finish. Commit the lock only when the diff is confined to the expected lockfiles. When that diff would move those asserted `package-lock.json` keys off `<semver>`, set the keys back to `<semver>` before the lock commit, as [Version files](#version-files) describes. Then check again, including those `package-lock.json` asserts. Do not finish while any asserted value is not `<semver>`. Then:
 
    ```bash
    git flow release finish <semver> --tag --messagefile /tmp/release-notes-<semver>.txt --push
