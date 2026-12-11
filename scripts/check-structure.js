@@ -332,6 +332,12 @@ if (!/^## Tickets$/m.test(ticketsSlotTemplate)) {
 if (!/^## Release$/m.test(ticketsSlotTemplate)) {
   fail('templates/.agents/project.md must carry a Release slot for the release playbook to read');
 }
+if (!/^## Search$/m.test(ticketsSlotTemplate)) {
+  fail('templates/.agents/project.md must carry a Search slot for the search agent');
+}
+if (!ticketsSlotTemplate.includes('llms.txt') || !ticketsSlotTemplate.includes('AI crawler policy')) {
+  fail('templates/.agents/project.md Search slot must name robots and AI crawler policy and the llms.txt opt-in');
+}
 const releaseSkill = read('skills/release/SKILL.md');
 if (!/^disable-model-invocation:\s*true\s*$/m.test(releaseSkill)) {
   fail('skills/release/SKILL.md must set disable-model-invocation: true so it runs only when named');
@@ -747,10 +753,13 @@ for (const sentence of [
 }
 
 const passportTemplate = read('templates/agent/passport.md');
-for (const heading of ['## Job', '## Never', '## Human gates', '## Sources', '## Skills', '## Routines', '## Day file', '## Pin', '## Review']) {
+for (const heading of ['## Job', '## Who may ask', '## Never', '## Human gates', '## Sources', '## Skills', '## Routines', '## Day file', '## Pin', '## Review']) {
   if (!passportTemplate.includes(heading)) {
     fail(`templates/agent/passport.md missing ${heading}`);
   }
+}
+if (!passportTemplate.includes('connector sign-in, or env var name')) {
+  fail('templates/agent/passport.md Sources table must name credential as connector sign-in, or env var name');
 }
 for (const kind of ['OS playbook', 'passport enhancement', 'bot-only']) {
   if (!passportTemplate.includes(kind)) {
