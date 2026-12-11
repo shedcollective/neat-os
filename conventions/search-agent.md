@@ -17,7 +17,7 @@ One job each. If a step appears in more than one row, it is in the wrong playboo
 | `search-brief` | Before UX or content work, on request | Target terms, intent, SERP features to aim for, questions answer engines should cite the site for, competitor gaps, recommendations for labels and slugs | Current live visibility, a pull request, scheduled deltas |
 | `seo-snapshot` | On demand for one site ([pull request #120](https://github.com/shedcollective/neat-os/pull/120)) | Current visibility: rankings, traffic, SERP features, answer-engine citations, crawl and index issues, backlinks, competitor gap when named | Target planning, a pull request, scheduled deltas |
 | `search-monitor` | Scheduled ([issue #48](https://github.com/shedcollective/neat-os/issues/48)) | What changed or is still open since the last run, including SERP features and answer-engine citations | A full restatement of the snapshot, target planning, a pull request |
-| `seo-geo-review` | A code agent pull request that touches a public web page | On-page readiness: indexability, metadata, structure, structured data, crawler and `llms.txt` policy, brief alignment | Keyword research, live visibility, scheduled monitoring, performance |
+| `seo-geo-review` | On demand, or a search agent listener on the product repo, before release | On-page readiness: indexability, metadata, structure, structured data, crawler and `llms.txt` policy, brief alignment | Keyword research, live visibility, scheduled monitoring, performance |
 
 [`search-brief`](../skills/search-brief/SKILL.md) and [`seo-geo-review`](../skills/seo-geo-review/SKILL.md) land in this issue. `seo-snapshot` and `search-monitor` are built on their own branches. Point at [Evidence](#evidence), [Settings](#settings), [Source classes](#source-classes), [SERP features](#serp-features), and [Answer-engine visibility](#answer-engine-visibility) from those playbooks. Do not copy the rules.
 
@@ -27,13 +27,13 @@ One job each. If a step appears in more than one row, it is in the wrong playboo
 | --- | --- |
 | Target terms, intent, SERP features to aim for, questions answer engines answer, competitor gaps | search agent (`search-brief`) |
 | IA, navigation, page labels, wireframes | UX agent, using the brief |
-| Search checklist on a pull request | assurance agent runs `seo-geo-review`; search agent owns the checklist |
+| Search checklist on a pull request | search agent (`seo-geo-review`) |
 | On-demand sourced search report for one website | search agent (`seo-snapshot`) |
 | Scheduled search monitoring of a public site | search agent (`search-monitor`) |
 | Uptime, hosting, performance, Core Web Vitals | devops agent. Never the search agent |
 | Fixing code | code agent |
 
-The assurance agent is the one independent reviewer of a code agent pull request and the only agent that posts the evidence pack. The search agent owns `seo-geo-review` and changes that checklist by pull request. The assurance agent runs it and must not edit it.
+The search agent owns and runs `seo-geo-review`. It posts one comment on the product pull request. The assurance agent can adopt the checklist later.
 
 ## SERP features
 
@@ -92,7 +92,7 @@ These names are shared by the search playbooks. They do not belong on the routin
 | `<locale>` | yes for `search-brief`; otherwise no | The language for search data, for example `en-GB`. |
 | `<region>` | yes for `search-brief`; otherwise no | The region for volumes, rankings, and SERP features, for example `GB`. |
 
-`seo-geo-review` takes the pull request that `assurance` already receives. It does not take `<domain>` or `<period>`. It reads the Search slot in `.agents/project.md` instead.
+`seo-geo-review` takes a product pull request: URL, head SHA, linked ticket, and a preview URL when one exists. It does not take `<domain>` or `<period>`. It reads the Search slot in `.agents/project.md` instead.
 
 ## Source classes
 
@@ -111,7 +111,7 @@ Each class is optional. When a class is missing, list it under `Sources unavaila
 | Output | Lands as |
 | --- | --- |
 | Search brief | A new draft document for the asker, in the shape `search-brief` locks. The UX agent registers it as a lettered source. |
-| Search checklist on a pull request | One `## SEO and GEO review` comment, edited in place for each head SHA. The assurance pack's Search row links to it. The assurance agent posts it. |
+| Search checklist on a pull request | One `## SEO and GEO review` comment, edited in place for each head SHA. The search agent posts it. |
 | On-demand snapshot | A short report delivered to `<destination>` (default: the asker's chat). |
 | Scheduled monitor | A run record in `<ops-record>` at the path the passport names, and a short summary to `<destination>`. A client-ready version is a new draft for the client lead, who sends it. |
 
@@ -129,7 +129,6 @@ Do not edit a live site, a CMS, or a search console property. Do not submit URLs
 - Link building or other off-page work.
 - Send anything to a client.
 - Commit, push, approve, or merge in a product repository.
-- Edit the `seo-geo-review` checklist from the assurance agent. The search agent owns it, by pull request.
 - Require a scan in CI.
 - Name a vendor in this repository. The passport maps [Source classes](#source-classes) to tools.
 
@@ -153,4 +152,4 @@ Project slots for a public web front end live in that product repository's `.age
 
 ## Why
 
-Search, SERP, SEO, and answer-engine work had no home: the UX agent was reading keyword data it does not own, nothing checked a pull request against that plan, and live visibility was pulled ad hoc. One named role holds the method. Four playbooks split planning, a point-in-time read, change detection, and on-page readiness so a step is not copied. Shared evidence, settings, and source classes live here so a snapshot, a monitor, a brief, and a review stay consistent. Devops keeps uptime, hosting, and performance, so a search report is never called site health. Not chosen: a second reviewer that posts its own pack, folding Core Web Vitals into search, or naming vendors in this repository. [Issue #46](https://github.com/shedcollective/neat-os/issues/46).
+Search, SERP, SEO, and answer-engine work had no home: the UX agent was reading keyword data it does not own, nothing checked a pull request against that plan, and live visibility was pulled ad hoc. One named role holds the method. Four playbooks split planning, a point-in-time read, change detection, and on-page readiness so a step is not copied. Shared evidence, settings, and source classes live here so a snapshot, a monitor, a brief, and a review stay consistent. Devops keeps uptime, hosting, and performance, so a search report is never called site health. Not chosen: folding Core Web Vitals into search, or naming vendors in this repository. [Issue #46](https://github.com/shedcollective/neat-os/issues/46).
