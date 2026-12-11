@@ -16,6 +16,7 @@ Locked engineering defaults for Shed. These are company knowledge: `gather` must
 | Routine settings: the fixed names a routine supplies to an agency operations playbook | [routine-settings.md](routine-settings.md) |
 | The lockfile beside a manifest names the installer for that directory | [lockfile.md](lockfile.md) |
 | Design and UX team agents: asker's connectors, 2 to 3 options, human gates, private record | [design-ux-agents.md](design-ux-agents.md) |
+| Search agent: search engines and answer engines only, never site health, human gates, private record | [search-agent.md](search-agent.md) |
 
 ## Where a fact belongs
 
