@@ -45,7 +45,7 @@ Connectors this bot may read. Always the asker's own, never another person's. Ma
 
 Also:
 
-- GitHub (read the pull request; write comments only when assurance is running `seo-geo-review`)
+- GitHub (read the pull request; write one `## SEO and GEO review` comment)
 - The product repository's `.agents/project.md` Search slot (read)
 
 Credentials by environment variable name only.
@@ -57,7 +57,7 @@ One row per skill this bot may run. Kind is **OS playbook**, **passport enhancem
 | Skill | Kind |
 | --- | --- |
 | `search-brief` | OS playbook |
-| `seo-geo-review` | OS playbook (this role owns the checklist; the assurance agent runs it) |
+| `seo-geo-review` | OS playbook |
 | `seo-snapshot` | OS playbook ([pull request #120](https://github.com/shedcollective/neat-os/pull/120)) |
 | `search-monitor` | OS playbook ([issue #48](https://github.com/shedcollective/neat-os/issues/48)) |
 
