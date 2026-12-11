@@ -869,6 +869,12 @@ for (const [rel, needle] of [
   ['skills/search-brief/SKILL.md', 'It does not use `<ops-record>`, `<write-rule>`, or `<quiet-when-empty>`'],
   ['skills/seo-geo-review/SKILL.md', 'search-shared.md'],
   ['skills/seo-geo-review/SKILL.md', 'Post or replace one comment'],
+  ['skills/seo-snapshot/SKILL.md', 'search-shared.md'],
+  ['skills/seo-snapshot/SKILL.md', 'Optional `<locale>` and `<region>` come from that shared table'],
+  ['skills/seo-snapshot/SKILL.md', 'estimated with low confidence'],
+  ['skills/seo-snapshot/SKILL.md', 'devops agent (security findings)'],
+  ['skills/seo-snapshot/SKILL.md', 'search-shared.md#serp-features'],
+  ['skills/seo-snapshot/SKILL.md', 'search-shared.md#answer-engine-visibility'],
 ]) {
   const text = read(rel);
   if (!text.includes(needle)) {
