@@ -864,6 +864,16 @@ for (const sentence of [
   }
 }
 
+for (const [rel, needle] of [
+  ['skills/search-brief/SKILL.md', 'search-shared.md'],
+  ['skills/search-brief/SKILL.md', 'It does not use `<ops-record>`, `<write-rule>`, or `<quiet-when-empty>`'],
+]) {
+  const text = read(rel);
+  if (!text.includes(needle)) {
+    fail(`${rel} must point at ${needle}`);
+  }
+}
+
 for (const [rel, refuse] of [
   ['skills/brand-from-site/SKILL.md', 'Never edit an existing file'],
   ['skills/design-qa/SKILL.md', 'Comment on the ticket or pull request'],
