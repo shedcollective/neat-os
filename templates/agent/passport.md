@@ -8,6 +8,14 @@ Before writing to a repo or an operations record outside a playbook run (a passp
 
 <one line: what this bot does>
 
+## Who may ask
+
+One row per playbook this bot may run. Leave the table empty when any person this passport allows may ask for every playbook.
+
+| Playbook | Who may ask |
+| --- | --- |
+| `<playbook>` | `<role, routine, or person this passport allows>` |
+
 ## Never
 
 - <refusal>
@@ -22,7 +30,9 @@ Before writing to a repo or an operations record outside a playbook run (a passp
 
 Connectors this bot may read. Always the asker's own, never another person's.
 
-- <connector>
+| Connector | Credential |
+| --- | --- |
+| <connector> | connector sign-in, or env var name |
 
 ## Skills
 
