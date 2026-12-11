@@ -65,7 +65,9 @@ const required = [
   'templates/ops/bids-register.md',
   'templates/ops/bid-submission.md',
   'templates/agent/passport.md',
+  'templates/agent/passport-search.md',
   'conventions/design-ux-agents.md',
+  'conventions/search-agent.md',
   'templates/.agents/README.md',
   'templates/.agents/project.md',
   'templates/.agents/docs/.gitkeep',
@@ -330,6 +332,12 @@ if (!/^## Tickets$/m.test(ticketsSlotTemplate)) {
 }
 if (!/^## Release$/m.test(ticketsSlotTemplate)) {
   fail('templates/.agents/project.md must carry a Release slot for the release playbook to read');
+}
+if (!/^## Search$/m.test(ticketsSlotTemplate)) {
+  fail('templates/.agents/project.md must carry a Search slot for the search agent');
+}
+if (!ticketsSlotTemplate.includes('llms.txt') || !ticketsSlotTemplate.includes('AI crawler policy')) {
+  fail('templates/.agents/project.md Search slot must name robots and AI crawler policy and the llms.txt opt-in');
 }
 const releaseSkill = read('skills/release/SKILL.md');
 if (!/^disable-model-invocation:\s*true\s*$/m.test(releaseSkill)) {
@@ -751,6 +759,21 @@ for (const heading of ['## Job', '## Never', '## Human gates', '## Sources', '##
     fail(`templates/agent/passport.md missing ${heading}`);
   }
 }
+const searchPassport = read('templates/agent/passport-search.md');
+for (const heading of ['## Job', '## Never', '## Human gates', '## Sources', '## Skills', '## Routines', '## Day file', '## Pin', '## Review']) {
+  if (!searchPassport.includes(heading)) {
+    fail(`templates/agent/passport-search.md missing ${heading}`);
+  }
+}
+if (!/private operations record/.test(searchPassport) || !/never in neat-os/.test(searchPassport)) {
+  fail('templates/agent/passport-search.md must say filled passports live in the private operations record, never in neat-os');
+}
+if (!searchPassport.includes('Never call a report or a finding site health') && !searchPassport.includes('Never site health')) {
+  fail('templates/agent/passport-search.md must refuse site health');
+}
+if (!searchPassport.includes('search-monitor')) {
+  fail('templates/agent/passport-search.md must show a Routines row for search-monitor');
+}
 for (const kind of ['OS playbook', 'passport enhancement', 'bot-only']) {
   if (!passportTemplate.includes(kind)) {
     fail(`templates/agent/passport.md Skills table must name kind "${kind}"`);
@@ -828,6 +851,44 @@ for (const sentence of [
   if (!designUxConvention.includes(sentence)) {
     fail(`conventions/design-ux-agents.md must lock design and UX agent rules: missing "${sentence}"`);
   }
+}
+
+const searchAgentConvention = read('conventions/search-agent.md');
+for (const sentence of [
+  'search engines (SEO) and answer engines (AEO and GEO) only',
+  'Never call the work site health',
+  'Uptime, hosting, performance, and Core Web Vitals belong to the devops agent',
+  'assurance agent runs `seo-geo-review`; search agent owns the checklist',
+  'Never invent a figure',
+  'Sources unavailable',
+  'The asker\'s connectors only',
+  'Do not pick competitors',
+  'featured snippets, people-also-ask, video, local',
+  'AI overviews in search results',
+  'Answers and citations in LLM assistants',
+  'SEO data source',
+  'SERP and AI-visibility data source',
+  'First-party search and analytics',
+  'last 28 days against the 28 days before',
+]) {
+  if (!searchAgentConvention.includes(sentence)) {
+    fail(`conventions/search-agent.md must lock the search agent role: missing "${sentence}"`);
+  }
+}
+
+for (const [rel, needle] of [
+  ['skills/search-brief/SKILL.md', 'conventions/search-agent.md'],
+  ['skills/seo-geo-review/SKILL.md', 'conventions/search-agent.md'],
+  ['skills/seo-snapshot/SKILL.md', 'conventions/search-agent.md'],
+]) {
+  const text = read(rel);
+  if (!text.includes(needle)) {
+    fail(`${rel} must point at ${needle}`);
+  }
+}
+const assuranceSkill = read('skills/assurance/SKILL.md');
+if (!assuranceSkill.includes('| Search |') || !assuranceSkill.includes('seo-geo-review')) {
+  fail('skills/assurance/SKILL.md must run seo-geo-review and carry a Search row');
 }
 
 for (const [rel, refuse] of [
