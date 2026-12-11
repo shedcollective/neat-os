@@ -66,6 +66,7 @@ const required = [
   'templates/ops/bid-submission.md',
   'templates/agent/passport.md',
   'conventions/design-ux-agents.md',
+  'skills/search-shared.md',
   'templates/.agents/README.md',
   'templates/.agents/project.md',
   'templates/.agents/docs/.gitkeep',
@@ -827,6 +828,30 @@ for (const sentence of [
 ]) {
   if (!designUxConvention.includes(sentence)) {
     fail(`conventions/design-ux-agents.md must lock design and UX agent rules: missing "${sentence}"`);
+  }
+}
+
+const searchShared = read('skills/search-shared.md');
+for (const sentence of [
+  'search engines (SEO) and answer engines (AEO and GEO) only',
+  'Never call the work site health',
+  'Uptime, hosting, performance, and Core Web Vitals belong to the devops agent',
+  'The search agent owns and runs `seo-geo-review`',
+  'Never invent a figure',
+  'Sources unavailable',
+  'The asker\'s connectors only',
+  'Do not pick competitors',
+  'featured snippets, people-also-ask, video, local',
+  'AI overviews in search results',
+  'Answers and citations in LLM assistants',
+  'SEO data source',
+  'SERP and AI-visibility data source',
+  'First-party search and analytics',
+  'last 28 days against the 28 days before',
+  'mix performance findings and an overall health score',
+]) {
+  if (!searchShared.includes(sentence)) {
+    fail(`skills/search-shared.md must lock the shared search rules: missing "${sentence}"`);
   }
 }
 
