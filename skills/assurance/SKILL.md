@@ -21,7 +21,7 @@ If the pull request is still a draft, stop and say so. Do not post a pack, and d
 
 Before any row is a blocker because of how a language behaves, verify the claim by running it (`php -r`, `node -e`) or by citing the language manual. In PHP, `$x->prop ?? $fallback` and `$x?->prop` do not throw on null; a method call on null does.
 
-Steps 2 to 10 name the judgement: `pass`, `nit`, or `blocker`. Step 11 maps that judgement to the Result light.
+Steps 2 to 9 name the judgement: `pass`, `nit`, or `blocker`. Step 10 maps that judgement to the Result light.
 
 1. **Identify the pull request and the ticket.** Record the URL, the head SHA, the title, the body, and the author's login. Find the linked ticket (a Jira key, a GitHub issue, or both). No linked ticket is a blocker in the pack. Do not invent a key. If the pull request is still a draft, stop as [When to use](#when-to-use) says. When the author is a person, add `Author: @<login>` to the pack's Run line. When an automated agent opened the pull request, leave that tag out. Who else receives the results is the listener's routing, configured outside this repository, in the assurance agent's own config.
 
@@ -37,13 +37,11 @@ Steps 2 to 10 name the judgement: `pass`, `nit`, or `blocker`. Step 11 maps that
 
 7. **Review accessibility in the diff.** Look only at UI the diff touches: keyboard and focus traps, contrast and semantics, form labels, and ARIA where the diff adds or changes it. If the diff has no HTML, CSS, or JS UI, mark `pass` and say so. If it does and you cannot fully judge from the diff, mark `nit` and write `needs scan/manual`. Mark `blocker` only for a break you can see in the diff. Do not ask for design polish or a full audit.
 
-8. **Review search in the diff.** When the diff touches a public web page, a shared head, `robots.txt`, a sitemap, or a redirect, run [`seo-geo-review`](../seo-geo-review/SKILL.md) first and fill the Search row from that comment. An open `blocker` there is a `🔴` row. `should-fix` or `nit` is `🟡`. Link the `## SEO and GEO review` comment. If the diff has no public web page, mark `pass` and say so. Do not move performance into this row. Do not edit the checklist. The search agent owns it.
+8. **Review performance in the diff.** Flag an obvious regression only: a large new asset, synchronous work on a critical path, an N+1 query, an unbounded list. If the change is render-heavy or network-heavy and the diff cannot show the cost, mark `nit` and write `needs measure`. Mark `blocker` only for a regression the diff already shows. Do not ask for a benchmark suite.
 
-9. **Review performance in the diff.** Flag an obvious regression only: a large new asset, synchronous work on a critical path, an N+1 query, an unbounded list. If the change is render-heavy or network-heavy and the diff cannot show the cost, mark `nit` and write `needs measure`. Mark `blocker` only for a regression the diff already shows. Do not ask for a benchmark suite.
+9. **Name blast radius.** Say what else this pull request can break. Look for shared templates, cache, CDN or edge cache, CMS publish, and shared components. Mark `pass` when the diff puts no shared surface at risk. Mark `nit` for a shared surface to watch. Mark `blocker` when the diff can break a shared surface the ticket does not address.
 
-10. **Name blast radius.** Say what else this pull request can break. Look for shared templates, cache, CDN or edge cache, CMS publish, and shared components. Mark `pass` when the diff puts no shared surface at risk. Mark `nit` for a shared surface to watch. Mark `blocker` when the diff can break a shared surface the ticket does not address.
-
-11. **Post or replace one pack.** Use the GitHub tool the runner already has. Do not install one. Find a comment on this pull request whose body starts with `## Assurance evidence pack`. Edit that comment so it is the only pack. If none exists, post one. If you cannot edit the existing comment, stop and say so, and do not post a second pack. Do not post a second pack, even one marked as superseding the first. The comment body is the template below, with placeholders filled. The first heading stays exactly `## Assurance evidence pack`.
+10. **Post or replace one pack.** Use the GitHub tool the runner already has. Do not install one. Find a comment on this pull request whose body starts with `## Assurance evidence pack`. Edit that comment so it is the only pack. If none exists, post one. If you cannot edit the existing comment, stop and say so, and do not post a second pack. Do not post a second pack, even one marked as superseding the first. The comment body is the template below, with placeholders filled. The first heading stays exactly `## Assurance evidence pack`.
 
 **Write the pack in roughly 80% ASD-STE100 Simplified Technical English.** Use short sentences, active verbs, and simple words. The assurance agent applies this rule to the pack.
 
@@ -75,7 +73,6 @@ Blockers: n · Nits: n
 | <🟢, 🟡, or 🔴> | Unstated risk (ticket never named) | - <note> |
 | <🟢, 🟡, or 🔴> | Security / privacy smells | - <note> |
 | <🟢, 🟡, or 🔴> | Accessibility | - <note> |
-| <🟢, 🟡, or 🔴> | Search | - <note> |
 | <🟢, 🟡, or 🔴> | Performance | - <note> |
 | <🟢, 🟡, or 🔴> | Blast radius / regression | - <note> |
 
@@ -113,7 +110,6 @@ Blockers: 1 · Nits: 2
 | 🟢 | Unstated risk (ticket never named) | - No extra risk. The review read the diff and ACME-123. |
 | 🟢 | Security / privacy smells | - The diff has no credential, token, or personal data. |
 | 🟢 | Accessibility | - The diff has no HTML, CSS, or JS UI. |
-| 🟢 | Search | - The diff has no public web page. |
 | 🟢 | Performance | - The diff shows no large asset and no unbounded list. |
 | 🟢 | Blast radius / regression | - The diff puts no shared surface at risk. |
 

@@ -29,7 +29,7 @@ A team bot does not run this without a filled bot passport ([docs/team-setup.md]
 
 ## Settings
 
-Shared names are in [conventions/search-agent.md](../../conventions/search-agent.md#settings) and [conventions/routine-settings.md](../../conventions/routine-settings.md). This playbook uses `<domain>`, `<locale>`, `<region>`, `<competitors>`, `<connectors>`, `<destination>`, and `<timezone>`. If a required setting is missing, ask once and stop ([never-invent-facts](../../principles/never-invent-facts.md)).
+Shared names are in [conventions/search-agent.md](../../conventions/search-agent.md#settings) and [conventions/routine-settings.md](../../conventions/routine-settings.md). This playbook uses `<domain>`, `<locale>`, `<region>`, `<competitors>`, `<connectors>`, `<destination>`, and `<timezone>`. It does not use `<ops-record>`, `<write-rule>`, or `<quiet-when-empty>`. If a required setting is missing, ask once and stop ([never-invent-facts](../../principles/never-invent-facts.md)).
 
 These settings belong to this playbook.
 

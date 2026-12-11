@@ -760,7 +760,7 @@ for (const heading of ['## Job', '## Never', '## Human gates', '## Sources', '##
   }
 }
 const searchPassport = read('templates/agent/passport-search.md');
-for (const heading of ['## Job', '## Never', '## Human gates', '## Sources', '## Skills', '## Routines', '## Day file', '## Pin', '## Review']) {
+for (const heading of ['## Job', '## Who may ask', '## Never', '## Human gates', '## Sources', '## Skills', '## Routines', '## Day file', '## Pin', '## Review']) {
   if (!searchPassport.includes(heading)) {
     fail(`templates/agent/passport-search.md missing ${heading}`);
   }
@@ -858,7 +858,7 @@ for (const sentence of [
   'search engines (SEO) and answer engines (AEO and GEO) only',
   'Never call the work site health',
   'Uptime, hosting, performance, and Core Web Vitals belong to the devops agent',
-  'assurance agent runs `seo-geo-review`; search agent owns the checklist',
+  'The search agent owns and runs `seo-geo-review`',
   'Never invent a figure',
   'Sources unavailable',
   'The asker\'s connectors only',
@@ -870,6 +870,7 @@ for (const sentence of [
   'SERP and AI-visibility data source',
   'First-party search and analytics',
   'last 28 days against the 28 days before',
+  'mix performance findings and an overall health score',
 ]) {
   if (!searchAgentConvention.includes(sentence)) {
     fail(`conventions/search-agent.md must lock the search agent role: missing "${sentence}"`);
@@ -878,8 +879,15 @@ for (const sentence of [
 
 for (const [rel, needle] of [
   ['skills/search-brief/SKILL.md', 'conventions/search-agent.md'],
+  ['skills/search-brief/SKILL.md', 'It does not use `<ops-record>`, `<write-rule>`, or `<quiet-when-empty>`'],
   ['skills/seo-geo-review/SKILL.md', 'conventions/search-agent.md'],
+  ['skills/seo-geo-review/SKILL.md', 'Post or replace one comment'],
   ['skills/seo-snapshot/SKILL.md', 'conventions/search-agent.md'],
+  ['skills/seo-snapshot/SKILL.md', 'Optional `<locale>` and `<region>` come from that shared table'],
+  ['skills/seo-snapshot/SKILL.md', 'estimated with low confidence'],
+  ['skills/seo-snapshot/SKILL.md', 'devops agent (security findings)'],
+  ['skills/seo-snapshot/SKILL.md', 'conventions/search-agent.md#serp-features'],
+  ['skills/seo-snapshot/SKILL.md', 'conventions/search-agent.md#answer-engine-visibility'],
   ['skills/search-monitor/SKILL.md', 'conventions/search-agent.md'],
 ]) {
   const text = read(rel);
@@ -888,10 +896,9 @@ for (const [rel, needle] of [
   }
 }
 const assuranceSkill = read('skills/assurance/SKILL.md');
-if (!assuranceSkill.includes('| Search |') || !assuranceSkill.includes('seo-geo-review')) {
-  fail('skills/assurance/SKILL.md must run seo-geo-review and carry a Search row');
+if (assuranceSkill.includes('| Search |') || /run `?seo-geo-review/.test(assuranceSkill)) {
+  fail('skills/assurance/SKILL.md must not run seo-geo-review or carry a Search row');
 }
-
 for (const [rel, refuse] of [
   ['skills/brand-from-site/SKILL.md', 'Never edit an existing file'],
   ['skills/design-qa/SKILL.md', 'Comment on the ticket or pull request'],

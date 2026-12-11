@@ -28,7 +28,7 @@ A team bot does not run this without a filled bot passport ([docs/team-setup.md]
 
 ## Settings
 
-Shared names are in [conventions/search-agent.md](../../conventions/search-agent.md#settings) and [conventions/routine-settings.md](../../conventions/routine-settings.md). This playbook uses `<domain>`, `<period>`, `<competitors>`, `<connectors>`, `<destination>`, and `<timezone>`. If a required setting is missing, ask once and stop ([never-invent-facts](../../principles/never-invent-facts.md)).
+Shared names are in [conventions/search-agent.md](../../conventions/search-agent.md#settings) and [conventions/routine-settings.md](../../conventions/routine-settings.md). This playbook uses `<domain>`, `<period>`, `<competitors>`, `<connectors>`, `<destination>`, and `<timezone>`. Optional `<locale>` and `<region>` come from that shared table; this playbook does not add them. If a required setting is missing, ask once and stop ([never-invent-facts](../../principles/never-invent-facts.md)).
 
 This setting belongs to this playbook. Prefer the request over the passport. Do not invent a domain, a competitor, or a focus.
 
@@ -55,8 +55,8 @@ Copy this list into the todo list. A skipped step stays, with a `skip:` reason.
 
 1. **Take the request.** Confirm a director asked, or that the passport allows this asker. Read `<domain>`, `<period>`, `<competitors>`, and `<focus>`. If `<domain>` is missing, ask once and stop. Resolve dates in `<timezone>`.
 2. **Technical and crawl issues.** From the SEO data source when present: indexing, crawl errors, redirects, canonicals, `noindex`, structured data, and sitemap. Pass a security issue the source reports to the devops agent. Do not handle it here. Skip performance reports. When the class is missing, write it under `Sources unavailable` and `skip: no SEO data source`.
-3. **Organic traffic and keyword trends.** From first-party search and analytics when present: clicks, impressions, and position for the period against the comparison period. When the class is missing, write it under `Sources unavailable` and `skip: no first-party search and analytics`.
-4. **Top pages won and lost.** The pages whose organic traffic or position moved the most in the period. Skip when step 3 skipped.
+3. **Organic traffic and keyword trends.** From first-party search and analytics when present: clicks, impressions, and position for the period against the comparison period. When that class is missing, write it under `Sources unavailable`, take estimated traffic from the SEO data source when that class responded, and flag every traffic figure as estimated with low confidence. When both classes are missing, write `no data` with low confidence. Do not skip this step.
+4. **Top pages won and lost.** The pages whose organic traffic or position moved the most in the period. When first-party search and analytics is missing, use estimated figures from step 3 and keep the low-confidence flag. When there is no figure, write `no data`.
 5. **Backlinks.** From the SEO data source when present: referring domains gained and lost, and notable links, for the period. When the class is missing, skip with the same reason as step 2.
 6. **SERP features.** Current occupancy: which [SERP features](../../conventions/search-agent.md#serp-features) the site holds or loses now, for which queries, against named competitors. From the SERP and AI-visibility data source. Name the feature. Do not invent a type the source does not report. When the class is missing, write it under `Sources unavailable` and `skip: no SERP and AI-visibility data source`.
 7. **Answer-engine visibility.** Current citations: whether the site is cited now in AI overviews and in LLM assistants, for which questions, against named competitors ([Answer-engine visibility](../../conventions/search-agent.md#answer-engine-visibility)). Same source class as step 6. When that class is missing, skip with the same reason. When `<competitors>` is empty, skip competitor comparison and write `skip: no competitors named`.
@@ -71,7 +71,7 @@ A short report. Headings in this order. Do not add a Health section.
 
 ### Summary
 
-One short paragraph: the domain, the period, and the main search change. Name the focus when one was set.
+One short paragraph: the domain, the period, and the main search change. Name the focus when one was set. When first-party search and analytics was missing, say that traffic figures are estimates and low confidence.
 
 ### What changed
 
@@ -92,7 +92,7 @@ At most five issues, ranked by impact on search. Each issue has:
 - Rank and a one-line claim
 - Evidence: URL or report, source, and date range
 - Confidence: full, sampled, estimated, or partial
-- A proposed owner: the code agent, the UX agent, or the client lead
+- A proposed owner: the code agent, the UX agent, the devops agent (security findings), or the client lead
 
 Do not include uptime, hosting, or performance as an issue.
 

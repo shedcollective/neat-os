@@ -45,7 +45,7 @@ Adoption playbooks (`init`, `gather`, `learn`) bring a repository into neat-os (
 | [research-synthesis](research-synthesis/SKILL.md) | Turns interview notes into themes, sourced quotes, and opportunities. |
 | [search-brief](search-brief/SKILL.md) | Keyword, intent, SERP-feature, and answer-engine question brief for the UX agent before content work. |
 | [search-monitor](search-monitor/SKILL.md) | Scheduled search and answer-engine monitor for one public website. Compares this run with the last. Search only. |
-| [seo-geo-review](seo-geo-review/SKILL.md) | Search checklist on a pull request that touches a public web page. Owned by the search agent. Run by assurance. |
+| [seo-geo-review](seo-geo-review/SKILL.md) | Search checklist on a product pull request that touches a public web page. The search agent runs it before release. |
 | [seo-snapshot](seo-snapshot/SKILL.md) | Writes an on-demand sourced search report for one website. Search only. Never invents a figure. |
 | [ticket](ticket/SKILL.md) | Creates or updates a Jira task, or a GitHub Issue in an OS repository, and writes nothing to the repository. |
 | [ux-audit](ux-audit/SKILL.md) | Reviews a whole user flow and reports ranked heuristic and accessibility findings. |
