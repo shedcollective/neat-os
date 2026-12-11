@@ -879,6 +879,7 @@ for (const sentence of [
 
 for (const [rel, needle] of [
   ['skills/search-brief/SKILL.md', 'conventions/search-agent.md'],
+  ['skills/search-brief/SKILL.md', 'It does not use `<ops-record>`, `<write-rule>`, or `<quiet-when-empty>`'],
 ]) {
   const text = read(rel);
   if (!text.includes(needle)) {
