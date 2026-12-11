@@ -146,7 +146,7 @@ Do not invent a Packages registry, `NODE_AUTH_TOKEN`, or DeployHQ secrets.
    - `llms.txt` opt-in: yes or no?
    - Link to the current search brief or IA plan?
 
-   Links and values only. Do not invent a policy or a host ([conventions/search-agent.md](../../conventions/search-agent.md)).
+   Links and values only. Do not invent a policy or a host ([search-shared.md](../search-shared.md#project-slots)).
 
    **Do not ask**
 

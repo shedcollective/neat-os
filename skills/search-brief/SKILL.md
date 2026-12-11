@@ -8,7 +8,7 @@ description: >-
 
 # search-brief
 
-Write the keyword and question brief the UX agent uses when it plans IA or content. The **search agent** runs this playbook on request from the UX agent or a person. Follow [conventions/search-agent.md](../../conventions/search-agent.md). Evidence, shared settings, source classes, SERP features, and answer-engine visibility are defined there. Do not restate them.
+Write the keyword and question brief the UX agent uses when it plans IA or content. The **search agent** runs this playbook on request from the UX agent or a person. Follow [search-shared.md](../search-shared.md). Evidence, shared settings, source classes, SERP features, and answer-engine visibility are defined there. Do not restate them. Who may ask and sources live in the filled bot passport ([templates/agent/passport.md](../../templates/agent/passport.md)).
 
 This playbook covers **target** terms, features, and questions. It does not report current live visibility. That is [`seo-snapshot`](../seo-snapshot/SKILL.md).
 
@@ -29,7 +29,7 @@ A team bot does not run this without a filled bot passport ([docs/team-setup.md]
 
 ## Settings
 
-Shared names are in [conventions/search-agent.md](../../conventions/search-agent.md#settings) and [conventions/routine-settings.md](../../conventions/routine-settings.md). This playbook uses `<domain>`, `<locale>`, `<region>`, `<competitors>`, `<connectors>`, `<destination>`, and `<timezone>`. It does not use `<ops-record>`, `<write-rule>`, or `<quiet-when-empty>`. If a required setting is missing, ask once and stop ([never-invent-facts](../../principles/never-invent-facts.md)).
+Shared names are in [search-shared.md](../search-shared.md#settings) and [conventions/routine-settings.md](../../conventions/routine-settings.md). This playbook uses `<domain>`, `<locale>`, `<region>`, `<competitors>`, `<connectors>`, `<destination>`, and `<timezone>`. It does not use `<ops-record>`, `<write-rule>`, or `<quiet-when-empty>`. If a required setting is missing, ask once and stop ([never-invent-facts](../../principles/never-invent-facts.md)).
 
 These settings belong to this playbook.
 
@@ -47,7 +47,7 @@ Copy this list into the todo list. A skipped step stays, with a `skip:` reason.
 1. **Take the request.** Read `<domain>`, `<scope>`, `<locale>`, `<region>`, `<competitors>`, and `<seed-terms>`. Missing locale or scope: ask once and stop. Do not pick competitors the asker did not name. Prefer the request over the passport.
 2. **Target terms.** Per page or topic in `<scope>`: terms, monthly volume, difficulty, intent, and the current ranking page if the source reports one. Cite source, region, and date on every figure. No figure: write `no data`. Flag sampled or estimated volumes as low confidence. Do not report SERP-feature occupancy or answer-engine citations here. Those are snapshot work.
 3. **Questions.** The questions searchers and answer engines answer on each topic. Use the SEO data source's question data and, when present, the SERP and AI-visibility source. Say which source class each question came from. These are **targets**: questions the site should be cited for. Do not report whether the site is cited today.
-4. **SERP features to aim for.** Per topic, which [SERP features](../../conventions/search-agent.md#serp-features) the pages should aim to win, and for which queries. Name the feature. Skip a feature the source classes do not describe, and list that class under `Sources unavailable`.
+4. **SERP features to aim for.** Per topic, which [SERP features](../search-shared.md#serp-features) the pages should aim to win, and for which queries. Name the feature. Skip a feature the source classes do not describe, and list that class under `Sources unavailable`.
 5. **Competitor gaps.** Topics, questions, and SERP features the named competitors cover and the site does not. Cite source and date. When `<competitors>` is empty, skip this step and write `skip: no competitors named`.
 6. **Recommendations for the UX agent.** Candidate terms for headings, slugs, and page titles, questions a page should answer, and SERP features a page should be structured to win. These are inputs. The UX agent decides labels and IA. A client rename still waits for the client lead.
 7. **Deliver** the brief in [Brief](#brief) to `<destination>` (default: the asker's chat). The UX agent registers it as a lettered source.
@@ -86,7 +86,7 @@ Each source class used, with the date range of the pull.
 
 ### Sources unavailable
 
-Each [source class](../../conventions/search-agent.md#source-classes) that was missing or failed. If every connected class responded, write `none`.
+Each [source class](../search-shared.md#source-classes) that was missing or failed. If every connected class responded, write `none`.
 
 ### Open items
 

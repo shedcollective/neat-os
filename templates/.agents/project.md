@@ -65,7 +65,7 @@ Read by the `release` playbook ([neat-os skills/release/SKILL.md](https://github
 
 ## Search
 
-Asked by `gather` on a project with a public web front end. **Links and values only.** The client lead decides robots and AI crawler policy, and the `llms.txt` opt-in. An agent never decides them. Write `none` when the project has no public web front end.
+Asked by `gather` on a project with a public web front end. **Links and values only.** The client lead decides robots and AI crawler policy, and the `llms.txt` opt-in. An agent never decides them. Write `none` when the project has no public web front end. Search playbooks read this slot ([neat-os skills/search-shared.md](https://github.com/shedcollective/neat-os/blob/develop/skills/search-shared.md#project-slots)).
 
 - Canonical host: awaiting interview
 - Locales and regions: awaiting interview

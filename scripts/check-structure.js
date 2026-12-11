@@ -65,9 +65,8 @@ const required = [
   'templates/ops/bids-register.md',
   'templates/ops/bid-submission.md',
   'templates/agent/passport.md',
-  'templates/agent/passport-search.md',
   'conventions/design-ux-agents.md',
-  'conventions/search-agent.md',
+  'skills/search-shared.md',
   'templates/.agents/README.md',
   'templates/.agents/project.md',
   'templates/.agents/docs/.gitkeep',
@@ -754,25 +753,13 @@ for (const sentence of [
 }
 
 const passportTemplate = read('templates/agent/passport.md');
-for (const heading of ['## Job', '## Never', '## Human gates', '## Sources', '## Skills', '## Routines', '## Day file', '## Pin', '## Review']) {
+for (const heading of ['## Job', '## Who may ask', '## Never', '## Human gates', '## Sources', '## Skills', '## Routines', '## Day file', '## Pin', '## Review']) {
   if (!passportTemplate.includes(heading)) {
     fail(`templates/agent/passport.md missing ${heading}`);
   }
 }
-const searchPassport = read('templates/agent/passport-search.md');
-for (const heading of ['## Job', '## Who may ask', '## Never', '## Human gates', '## Sources', '## Skills', '## Routines', '## Day file', '## Pin', '## Review']) {
-  if (!searchPassport.includes(heading)) {
-    fail(`templates/agent/passport-search.md missing ${heading}`);
-  }
-}
-if (!/private operations record/.test(searchPassport) || !/never in neat-os/.test(searchPassport)) {
-  fail('templates/agent/passport-search.md must say filled passports live in the private operations record, never in neat-os');
-}
-if (!searchPassport.includes('Never call a report or a finding site health') && !searchPassport.includes('Never site health')) {
-  fail('templates/agent/passport-search.md must refuse site health');
-}
-if (!searchPassport.includes('search-monitor')) {
-  fail('templates/agent/passport-search.md must show a Routines row for search-monitor');
+if (!passportTemplate.includes('connector sign-in, or env var name')) {
+  fail('templates/agent/passport.md Sources table must name credential as connector sign-in, or env var name');
 }
 for (const kind of ['OS playbook', 'passport enhancement', 'bot-only']) {
   if (!passportTemplate.includes(kind)) {
@@ -853,7 +840,7 @@ for (const sentence of [
   }
 }
 
-const searchAgentConvention = read('conventions/search-agent.md');
+const searchShared = read('skills/search-shared.md');
 for (const sentence of [
   'search engines (SEO) and answer engines (AEO and GEO) only',
   'Never call the work site health',
@@ -872,13 +859,13 @@ for (const sentence of [
   'last 28 days against the 28 days before',
   'mix performance findings and an overall health score',
 ]) {
-  if (!searchAgentConvention.includes(sentence)) {
-    fail(`conventions/search-agent.md must lock the search agent role: missing "${sentence}"`);
+  if (!searchShared.includes(sentence)) {
+    fail(`skills/search-shared.md must lock the shared search rules: missing "${sentence}"`);
   }
 }
 
 for (const [rel, needle] of [
-  ['skills/search-brief/SKILL.md', 'conventions/search-agent.md'],
+  ['skills/search-brief/SKILL.md', 'search-shared.md'],
   ['skills/search-brief/SKILL.md', 'It does not use `<ops-record>`, `<write-rule>`, or `<quiet-when-empty>`'],
 ]) {
   const text = read(rel);
