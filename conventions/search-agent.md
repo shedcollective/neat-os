@@ -15,11 +15,20 @@ One job each. If a step appears in more than one row, it is in the wrong playboo
 | Playbook | When | Covers | Does not cover |
 | --- | --- | --- | --- |
 | `search-brief` | Before UX or content work, on request | Target terms, intent, SERP features to aim for, questions answer engines should cite the site for, competitor gaps, recommendations for labels and slugs | Current live visibility, a pull request, scheduled deltas |
-| `seo-snapshot` | On demand for one site ([pull request #120](https://github.com/shedcollective/neat-os/pull/120)) | Current visibility: rankings, traffic, SERP features, answer-engine citations, crawl and index issues, backlinks, competitor gap when named | Target planning, a pull request, scheduled deltas |
-| `search-monitor` | Scheduled ([issue #48](https://github.com/shedcollective/neat-os/issues/48)) | What changed or is still open since the last run, including SERP features and answer-engine citations | A full restatement of the snapshot, target planning, a pull request |
+| `seo-snapshot` | On demand for one site | Current visibility: rankings, traffic, SERP features, answer-engine citations, crawl and index issues, backlinks, competitor gap when named | Target planning, a pull request, scheduled deltas |
+| `search-monitor` | Scheduled | What changed or is still open since the last run, including SERP features and answer-engine citations | A full restatement of the snapshot, target planning, a pull request |
 | `seo-geo-review` | On demand, or a search agent listener on the product repo, before release | On-page readiness: indexability, metadata, structure, structured data, crawler and `llms.txt` policy, brief alignment | Keyword research, live visibility, scheduled monitoring, performance |
 
-[`search-brief`](../skills/search-brief/SKILL.md) and [`seo-geo-review`](../skills/seo-geo-review/SKILL.md) land in this issue. `seo-snapshot` and `search-monitor` are built on their own branches. Point at [Evidence](#evidence), [Settings](#settings), [Source classes](#source-classes), [SERP features](#serp-features), and [Answer-engine visibility](#answer-engine-visibility) from those playbooks. Do not copy the rules.
+The four playbooks sit in this stack. Point at [Evidence](#evidence), [Settings](#settings), [Source classes](#source-classes), [SERP features](#serp-features), and [Answer-engine visibility](#answer-engine-visibility) from those playbooks. Do not copy the rules.
+
+## Who may ask
+
+| Playbook | Who may ask |
+| --- | --- |
+| `search-brief` | The UX agent, or a person the passport allows |
+| `seo-snapshot` | A director, or a person the passport allows |
+| `search-monitor` | A scheduled routine, or a person the passport allows |
+| `seo-geo-review` | A person the passport allows, or a search agent listener on the product repository, before release |
 
 ## Split with other roles
 
@@ -105,6 +114,8 @@ Three optional classes. The running agent's passport maps each class to a real t
 | First-party search and analytics | Search console and site analytics |
 
 Each class is optional. When a class is missing, list it under `Sources unavailable` and continue with the classes that responded. Do not invent a figure a missing class would have supplied. Do not skip a step whose input is a class that is present.
+
+Third-party site-audit tools often mix performance findings and an overall health score into crawl audits. A search report uses only the crawl and indexing findings.
 
 ## Where work lands
 

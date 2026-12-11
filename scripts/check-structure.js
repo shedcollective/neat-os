@@ -760,7 +760,7 @@ for (const heading of ['## Job', '## Never', '## Human gates', '## Sources', '##
   }
 }
 const searchPassport = read('templates/agent/passport-search.md');
-for (const heading of ['## Job', '## Never', '## Human gates', '## Sources', '## Skills', '## Routines', '## Day file', '## Pin', '## Review']) {
+for (const heading of ['## Job', '## Who may ask', '## Never', '## Human gates', '## Sources', '## Skills', '## Routines', '## Day file', '## Pin', '## Review']) {
   if (!searchPassport.includes(heading)) {
     fail(`templates/agent/passport-search.md missing ${heading}`);
   }
@@ -870,6 +870,7 @@ for (const sentence of [
   'SERP and AI-visibility data source',
   'First-party search and analytics',
   'last 28 days against the 28 days before',
+  'mix performance findings and an overall health score',
 ]) {
   if (!searchAgentConvention.includes(sentence)) {
     fail(`conventions/search-agent.md must lock the search agent role: missing "${sentence}"`);
@@ -878,6 +879,7 @@ for (const sentence of [
 
 for (const [rel, needle] of [
   ['skills/search-brief/SKILL.md', 'conventions/search-agent.md'],
+  ['skills/search-brief/SKILL.md', 'It does not use `<ops-record>`, `<write-rule>`, or `<quiet-when-empty>`'],
   ['skills/seo-geo-review/SKILL.md', 'conventions/search-agent.md'],
 ]) {
   const text = read(rel);
