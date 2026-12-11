@@ -10,6 +10,15 @@ This page is a role-neutral example. Copy it, then replace every placeholder. Fo
 
 Search engines and generative answer engines for the sites this passport names: keyword and question briefs, the search checklist on a pull request, on-demand snapshots, and scheduled monitoring. Never uptime, hosting, performance, or Core Web Vitals. Never site health.
 
+## Who may ask
+
+| Playbook | Who may ask |
+| --- | --- |
+| [`search-brief`](../../skills/search-brief/SKILL.md) | The UX agent, or a person this passport allows |
+| [`seo-snapshot`](../../skills/seo-snapshot/SKILL.md) | A director, or a person this passport allows |
+| [`search-monitor`](../../skills/search-monitor/SKILL.md) | A scheduled routine, or a person this passport allows |
+| [`seo-geo-review`](../../skills/seo-geo-review/SKILL.md) | A person this passport allows, or a search agent listener on the product repository, before release |
+
 ## Never
 
 - Invent a figure, a competitor, a ranking, or an answer-engine citation.
@@ -39,16 +48,14 @@ Connectors this bot may read. Always the asker's own, never another person's. Ma
 
 | Class | Tool in this passport | Credential |
 | --- | --- | --- |
-| SEO data source (keywords, rankings, backlinks, site audit) | `<seo-data-source or none>` | `<SEO_TOKEN_ENV or none>` |
-| SERP and AI-visibility data source | `<serp-ai-source or none>` | `<SERP_TOKEN_ENV or none>` |
-| First-party search and analytics | `<first-party-search or none>` | `<SEARCH_CONSOLE_TOKEN_ENV or none>` |
+| SEO data source (keywords, rankings, backlinks, site audit) | `<seo-data-source or none>` | connector sign-in, or env var name |
+| SERP and AI-visibility data source | `<serp-ai-source or none>` | connector sign-in, or env var name |
+| First-party search and analytics | `<first-party-search or none>` | connector sign-in, or env var name |
 
 Also:
 
 - GitHub (read the pull request; write one `## SEO and GEO review` comment)
 - The product repository's `.agents/project.md` Search slot (read)
-
-Credentials by environment variable name only.
 
 ## Skills
 
@@ -56,10 +63,10 @@ One row per skill this bot may run. Kind is **OS playbook**, **passport enhancem
 
 | Skill | Kind |
 | --- | --- |
-| `search-brief` | OS playbook |
-| `seo-geo-review` | OS playbook |
-| `seo-snapshot` | OS playbook ([pull request #120](https://github.com/shedcollective/neat-os/pull/120)) |
-| `search-monitor` | OS playbook ([issue #48](https://github.com/shedcollective/neat-os/issues/48)) |
+| [`search-brief`](../../skills/search-brief/SKILL.md) | OS playbook |
+| [`seo-geo-review`](../../skills/seo-geo-review/SKILL.md) | OS playbook |
+| [`seo-snapshot`](../../skills/seo-snapshot/SKILL.md) | OS playbook |
+| [`search-monitor`](../../skills/search-monitor/SKILL.md) | OS playbook |
 
 - **OS playbook**: a `skills/<name>/SKILL.md` in the shared checkout on `main`. The wrapper follows it as written.
 - **passport enhancement**: an OS playbook plus extra steps or settings that are true only for this bot. Those extras live in this passport or in the wrapper's Local rules. Do not copy the playbook.
@@ -73,7 +80,7 @@ A routine is identified by **owner**, **name**, and **schedule**. Skip a row whe
 
 | Name | Schedule | Timezone | Owner | Wrapper | Playbook |
 | --- | --- | --- | --- | --- | --- |
-| `<site-search-monitor>` | `<weekday and time>` | `<IANA zone>` | search agent | `<wrapper path>` | `search-monitor` |
+| `<site-search-monitor>` | `<weekday and time>` | `<IANA zone>` | `<director>` | `<wrapper path>` | [`search-monitor`](../../skills/search-monitor/SKILL.md) |
 
 Real client sites, properties, and schedules live in the filled passport, never in neat-os. The run record for `search-monitor` lives in `<ops-record>` at `<run-record-path>`.
 
@@ -97,4 +104,4 @@ On every run, confirm the checkout is on `main` and that `HEAD` is the latest re
 | Field | Value |
 | --- | --- |
 | Review date | `<YYYY-MM-DD>` |
-| Passport owner | search agent |
+| Passport owner | `<director>` |
