@@ -875,6 +875,11 @@ for (const [rel, needle] of [
   ['skills/seo-snapshot/SKILL.md', 'devops agent (security findings)'],
   ['skills/seo-snapshot/SKILL.md', 'search-shared.md#serp-features'],
   ['skills/seo-snapshot/SKILL.md', 'search-shared.md#answer-engine-visibility'],
+  ['skills/search-monitor/SKILL.md', 'search-shared.md'],
+  ['skills/search-monitor/SKILL.md', 'required only for `search-brief`'],
+  ['skills/search-monitor/SKILL.md', 'indexability status codes only'],
+  ['skills/search-monitor/SKILL.md', 'first-party search data'],
+  ['skills/search-monitor/SKILL.md', 'mark the run low confidence'],
 ]) {
   const text = read(rel);
   if (!text.includes(needle)) {
