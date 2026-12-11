@@ -59,7 +59,7 @@ One row per skill this bot may run. Kind is **OS playbook**, **passport enhancem
 | [`search-brief`](../../skills/search-brief/SKILL.md) | OS playbook |
 | [`seo-geo-review`](../../skills/seo-geo-review/SKILL.md) | OS playbook (this role owns the checklist; the assurance agent runs it) |
 | [`seo-snapshot`](../../skills/seo-snapshot/SKILL.md) | OS playbook |
-| `search-monitor` | OS playbook ([issue #48](https://github.com/shedcollective/neat-os/issues/48)) |
+| [`search-monitor`](../../skills/search-monitor/SKILL.md) | OS playbook |
 
 - **OS playbook**: a `skills/<name>/SKILL.md` in the shared checkout on `main`. The wrapper follows it as written.
 - **passport enhancement**: an OS playbook plus extra steps or settings that are true only for this bot. Those extras live in this passport or in the wrapper's Local rules. Do not copy the playbook.

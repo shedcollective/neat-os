@@ -11,7 +11,7 @@ Write a short, sourced search report for one website. The **search agent** runs 
 
 This playbook covers **current visibility**: rankings, traffic, SERP features the site holds or loses now, whether answer engines cite it now, crawl and index issues, backlinks, and a competitor gap when named. It does not plan targets or report scheduled deltas. The split is [Playbook split](../../conventions/search-agent.md#playbook-split).
 
-Connectors, routines, and who may ask live in that agent's passport. This file is the method only. A later `search-monitor` run may use this report as a baseline ([pull request #127](https://github.com/shedcollective/neat-os/pull/127)).
+Connectors, routines, and who may ask live in that agent's passport. This file is the method only. A later [`search-monitor`](../search-monitor/SKILL.md) run may use this report as a baseline.
 
 A team bot does not run this without a filled bot passport ([docs/team-setup.md](../../docs/team-setup.md#team-bots)).
 
@@ -23,7 +23,7 @@ A team bot does not run this without a filled bot passport ([docs/team-setup.md]
 
 - Keyword research, intent, or target SERP features. That is [`search-brief`](../search-brief/SKILL.md).
 - Checking a pull request. That is [`seo-geo-review`](../seo-geo-review/SKILL.md).
-- Scheduled monitoring that compares this run with the last. That is `search-monitor` ([pull request #127](https://github.com/shedcollective/neat-os/pull/127)).
+- Scheduled monitoring that compares this run with the last. That is [`search-monitor`](../search-monitor/SKILL.md).
 - Uptime, hosting, certificates, response times, performance, or Core Web Vitals. Those belong to the devops agent.
 
 ## Settings

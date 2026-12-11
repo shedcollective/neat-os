@@ -8,9 +8,11 @@ description: >-
 
 # search-monitor
 
-Watch one public website for search-engine and answer-engine problems. The **search agent** runs this playbook from a routine. Each run compares this run with the last and reports only what changed or still needs action. Connectors, sites, schedules, and who may ask live in that agent's passport. This file is the method only.
+Watch one public website for search-engine and answer-engine problems. The **search agent** runs this playbook from a routine. Each run compares this run with the last and reports only what changed or still needs action. Follow [conventions/search-agent.md](../../conventions/search-agent.md). Evidence, shared settings, source classes, SERP features, and answer-engine visibility are defined there. Do not restate them.
 
-Do not call the report site health. Uptime, hosting, performance, and Core Web Vitals belong to the devops agent. An `seo-snapshot` report may seed the first baseline. That playbook is proposed in [issue #119](https://github.com/shedcollective/neat-os/issues/119).
+This playbook covers **changes**: findings newly won, still open, or fixed since the last run, including SERP features and answer-engine citations. It does not restate a full snapshot or plan targets. The split is [Playbook split](../../conventions/search-agent.md#playbook-split).
+
+Connectors, sites, schedules, and who may ask live in that agent's passport. This file is the method only. An [`seo-snapshot`](../seo-snapshot/SKILL.md) report may seed the first baseline.
 
 A team bot does not run this without a filled bot passport ([docs/team-setup.md](../../docs/team-setup.md#team-bots)).
 
@@ -21,66 +23,53 @@ A team bot does not run this without a filled bot passport ([docs/team-setup.md]
 
 ## When not to use
 
-- One-off, on demand. That is `seo-snapshot`, proposed in [issue #119](https://github.com/shedcollective/neat-os/issues/119).
-- Keyword planning. That is `search-brief`, proposed in [issue #46](https://github.com/shedcollective/neat-os/issues/46).
-- A pre-release checklist on a pull request. That is `seo-geo-review`, proposed in [issue #46](https://github.com/shedcollective/neat-os/issues/46).
+- One-off, on demand. That is [`seo-snapshot`](../seo-snapshot/SKILL.md).
+- Keyword planning. That is [`search-brief`](../search-brief/SKILL.md).
+- A pre-release checklist on a pull request. That is [`seo-geo-review`](../seo-geo-review/SKILL.md).
 - Uptime, hosting, certificates, response times, performance, or Core Web Vitals. Those belong to the devops agent.
-- Rank tracking as a product. Positions appear only as search console context.
+- Rank tracking as a product. Positions appear only as first-party search context.
 
 ## Settings
 
-The routine or passport supplies the shared names in [conventions/routine-settings.md](../../conventions/routine-settings.md): `<ops-record>`, `<timezone>`, `<destination>`, `<connectors>`, `<write-rule>`, and `<quiet-when-empty>`. If a required setting is missing, ask once and stop ([never-invent-facts](../../principles/never-invent-facts.md)).
+Shared names are in [conventions/search-agent.md](../../conventions/search-agent.md#settings) and [conventions/routine-settings.md](../../conventions/routine-settings.md). This playbook uses `<domain>`, `<period>`, `<competitors>`, `<locale>`, `<region>`, `<ops-record>`, `<timezone>`, `<destination>`, `<connectors>`, `<write-rule>`, and `<quiet-when-empty>`. This playbook requires `<locale>` and `<region>` even though the shared table marks them optional except for `search-brief`. If a required setting is missing, ask once and stop ([never-invent-facts](../../principles/never-invent-facts.md)).
 
-These settings belong to this playbook. The asker may give them on the request. Prefer the request over the passport. Do not invent a domain or a competitor.
+These settings belong to this playbook. Prefer the request over the passport. Do not invent a domain or a competitor.
 
 | Setting | Required | Meaning |
 | --- | --- | --- |
-| `<domain>` | yes | The website to report on, for example `example.com`. |
-| `<period>` | no | The comparison window. Default: the last 28 days against the 28 days before, in `<timezone>`. |
-| `<competitors>` | no | Competitor domains the asker named, for example `example.net`. Leave empty when none were named. |
-| `<search-property>` | no | The search console property for this site. Default: `<domain>`. |
-| `<locale>` | yes | The site locale, for example `en-GB`. |
-| `<region>` | yes | The region for search figures, for example `GB`. |
-| `<ai-crawler-policy>` | yes | The client's stated allow or block rules for AI crawlers. The client lead decides this. Never change it. |
-| `<llms-txt-opt-in>` | yes | `yes` or `no`. Whether the site opted in to `llms.txt`. The client lead decides this. Never change it. |
+| `<search-property>` | no | The first-party search property for this site. Default: `<domain>`. |
+| `<ai-crawler-policy>` | no | The client's stated allow or block rules for AI crawlers. Default: the Robots and AI crawler policy line in the product repository's `.agents/project.md` Search slot. The client lead decides this. Never change it. If the request, the passport, and the slot are all empty, ask once and stop. |
+| `<llms-txt-opt-in>` | no | `yes` or `no`. Whether the site opted in to `llms.txt`. Default: the `llms.txt` opt-in line in that Search slot. The client lead decides this. Never change it. If the request, the passport, and the slot are all empty, ask once and stop. |
 | `<page-cap>` | yes | Maximum pages when this run does a polite crawl of `<domain>`. |
 | `<run-record>` | yes | Path in `<ops-record>` of the latest run file. The passport names it, for example `search-monitor/example.com.md`. |
 | `<snapshot>` | no | Path in `<ops-record>` of an `seo-snapshot` report for the same `<domain>`. Used only when `<run-record>` is missing or unreadable. |
 | `<search-brief>` | no | Path of the current search brief, for the questions to watch in [SERP features and answer-engine visibility](#steps). Leave empty when there is no brief. Do not plan keywords here. |
 
-## Sources
+## Source classes
 
-Name no product. The runner uses whatever of these three classes `<connectors>` holds:
-
-1. An SEO data source (rankings, backlinks, site audit).
-2. A SERP and AI-visibility data source.
-3. First-party search and analytics (search console and site analytics).
-
-Each missing class goes under Sources unavailable. For this playbook, search console is required. The SEO data source, the SERP and AI-visibility data source, and site analytics are optional.
+The three optional classes are in [conventions/search-agent.md](../../conventions/search-agent.md#source-classes). Each missing class goes under `Sources unavailable` and the run continues. When first-party search and analytics is missing, mark traffic, indexing, and position figures `no data` with low confidence, and say so in Summary. Do not invent a figure a missing class would have supplied.
 
 ## Hard rules
 
-- **Search only.** Do not report uptime, hosting, certificates, response times, performance, or Core Web Vitals. Do not title the report site health, and do not add a Health section.
-- **Never invent a figure** ([never-invent-facts](../../principles/never-invent-facts.md)). Every number names its source and date range. When there is no figure, write `no data`. Flag sampled, estimated, or partial data as low confidence.
-- **Do not pick competitors** the asker did not name.
-- **The asker's connectors only** (`<connectors>`). Name no product. A missing source goes under Sources unavailable.
-- **Pass security issues** that search console reports to the devops agent. Do not handle them here. Record them in the run record with owner devops agent so the next run can mark them still open or fixed.
-- **Do not send the report to a client.** Deliver to `<destination>` (default: the asker's chat) ([keep-human-gates](../../principles/keep-human-gates.md)). A client-ready draft is for the client lead only, and only when the passport or the asker asked for one. The client lead sends it.
-- **Do not fix the site**, edit a CMS, submit URLs, or change a crawler policy. Do not promise rankings.
-- **Do not include revenue, rates, or billing amounts.**
-- **Do not create a ticket** unless the asker said to. Recommended actions are listed as outcomes. When the asker asks for tickets, follow [`ticket`](../ticket/SKILL.md) and [conventions/ticket-content.md](../../conventions/ticket-content.md).
+Shared evidence is in [conventions/search-agent.md](../../conventions/search-agent.md#evidence). This playbook also:
+
+- **Passes security issues** that first-party search reports to the devops agent. Do not handle them here. Record them in the run record with owner devops agent so the next run can mark them still open or fixed.
+- **Does not send the report to a client.** Deliver to `<destination>` (default: the asker's chat) ([keep-human-gates](../../principles/keep-human-gates.md)). A client-ready draft is for the client lead only, and only when the passport or the asker asked for one. The client lead sends it.
+- **Does not fix the site**, edit a CMS, submit URLs, or change a crawler policy. Do not promise rankings.
+- **Does not include revenue, rates, or billing amounts.**
+- **Does not create a ticket** unless the asker said to. Recommended actions are listed as outcomes. When the asker asks for tickets, follow [`ticket`](../ticket/SKILL.md) and [conventions/ticket-content.md](../../conventions/ticket-content.md).
 
 ## Steps
 
 Copy this list into the todo list. A skipped step stays, with a `skip:` reason. Do not write an `seo-snapshot` report, a `search-brief`, or an `seo-geo-review`. Collect readings only so this run can diff against the last.
 
-1. **Load the last run.** Confirm `<ops-record>` and read `<run-record>`. Follow [Run record](#run-record) for a missing file, an unreadable file, a first run, and an `seo-snapshot` seed. Resolve `<period>` in `<timezone>`. If `<domain>`, `<locale>`, `<region>`, `<ai-crawler-policy>`, `<llms-txt-opt-in>`, `<page-cap>`, or `<run-record>` is missing, ask once and stop.
-2. **First-party search and analytics.** Search console is required, through the asker's own connection only. Read indexing status and the reasons pages are not indexed, sitemap status, manual actions, and clicks, impressions, and position for top pages and queries for the period against the comparison period. Cite source and date range on every figure. Positions are search console context, not a rank-tracking product. Pass a security issue to the devops agent. Skip performance and Core Web Vitals reports. Site analytics is optional. No search console access: list it under Sources unavailable. Do not invent a figure. Continue with the other classes.
-3. **SEO data source.** When this class is on `<connectors>`: rankings, backlinks, and a site audit or polite crawl within `<page-cap>` (status codes, broken internal links, redirect chains, canonicals, `noindex`, titles and descriptions, `h1`, structured data errors, orphan pages, `hreflang`, sitemap against the crawl). Skip performance reports. When the class is missing, write it under Sources unavailable and `skip: no SEO data source`.
-4. **SERP features and answer-engine visibility.** This step is not only on-page GEO hygiene. When the SERP and AI-visibility class is on `<connectors>`: whether `<domain>` is cited in AI overviews and in LLM answers, for which questions, and whether citations were gained or lost against `<competitors>`; and SERP feature changes for those questions (featured snippets, people-also-ask, and any other feature the source reports). Date each observation. Questions come from `<search-brief>` when it is set, otherwise from the questions the source already tracks for `<domain>`. Do not invent a question. When `<competitors>` is empty, skip competitor gain or loss and write `skip: no competitors named`. When the class is missing, write it under Sources unavailable and `skip: no SERP and AI-visibility data source`. Also compare `robots.txt` AI crawler rules with `<ai-crawler-policy>`, and `llms.txt` with `<llms-txt-opt-in>` (`yes` means the file should be present and useful; `no` means the run only notes whether a file exists, and never adds one). Never change a policy. On-page hygiene is not a substitute for citation and SERP-feature readings.
-5. **Compare.** Mark each finding `new`, `still-open`, or `fixed` against the previous run, using the id rules in [Run record](#run-record). On a baseline run, mark every current finding `baseline` instead. Citation and SERP-feature rows diff the same way as crawl and console rows.
-6. **Make it actionable.** Each finding has a severity (`blocker`, `should-fix`, or `nit`), evidence (URL or report, source, and date range), confidence, a rule reference, and a proposed owner: the code agent (a ticket draft), the UX agent (an IA or label note), the client lead (a content or policy question), or the devops agent (a security issue from search console). Draft tickets through [`ticket`](../ticket/SKILL.md) only when the asker has said to. Otherwise list them under Recommended actions.
-7. **Write the run record and deliver.** Write the run file to `<run-record>` in `<ops-record>` under `<write-rule>`. Deliver the [Report](#report) to `<destination>`: new blockers first, then still open, then fixed. When nothing changed, no finding still needs action, every required source responded, this is not a baseline run, and `<quiet-when-empty>` is `yes`, stay silent. A client-ready version is a new draft for the client lead, only when the passport or the asker asked for one.
+1. **Load the last run.** Confirm `<ops-record>` and read `<run-record>`. Follow [Run record](#run-record) for a missing file, an unreadable file, a first run, and an `seo-snapshot` seed. Resolve `<period>` in `<timezone>`. If `<ai-crawler-policy>` or `<llms-txt-opt-in>` is empty, read the Search slot defaults. If `<domain>`, `<locale>`, `<region>`, `<ai-crawler-policy>`, `<llms-txt-opt-in>`, `<page-cap>`, or `<run-record>` is still missing, ask once and stop.
+2. **First-party search and analytics.** When this class is on `<connectors>`: indexing status and the reasons pages are not indexed, sitemap status, manual actions, and clicks, impressions, and position for top pages and queries for the period against the comparison period. Positions are first-party search context, not a rank-tracking product. Pass a security issue to the devops agent. Skip performance and Core Web Vitals reports. When the class is missing, list it under `Sources unavailable`, write `skip: no first-party search and analytics`, mark those figures `no data` with low confidence, and continue.
+3. **SEO data source.** When this class is on `<connectors>`: rankings, backlinks, and a site audit or polite crawl within `<page-cap>` (status codes, broken internal links, redirect chains, canonicals, `noindex`, titles and descriptions, `h1`, structured data errors, orphan pages, `hreflang`, sitemap against the crawl). Skip performance reports. When the class is missing, write it under `Sources unavailable` and `skip: no SEO data source`.
+4. **SERP features and answer-engine visibility.** This step is not only on-page GEO hygiene. When the SERP and AI-visibility class is on `<connectors>`: whether `<domain>` is cited in AI overviews and in LLM answers, for which questions, and whether citations were [gained, still held, or lost](../../conventions/search-agent.md#answer-engine-visibility) against `<competitors>`; and [SERP feature](../../conventions/search-agent.md#serp-features) changes for those questions. Date each observation. Questions come from `<search-brief>` when it is set, otherwise from the questions the source already tracks for `<domain>`. Do not invent a question. When `<competitors>` is empty, skip competitor gain or loss and write `skip: no competitors named`. When the class is missing, write it under `Sources unavailable` and `skip: no SERP and AI-visibility data source`. Also compare `robots.txt` AI crawler rules with `<ai-crawler-policy>`, and `llms.txt` with `<llms-txt-opt-in>` (`yes` means the file should be present and useful; `no` means the run only notes whether a file exists, and never adds one). Never change a policy. On-page hygiene is not a substitute for citation and SERP-feature readings.
+5. **Compare.** Mark each finding `new`, `still-open`, or `fixed` against the previous run, using the id rules in [Run record](#run-record). On a baseline run, mark every current finding `baseline` instead. Citation and SERP-feature rows diff the same way as crawl and first-party rows.
+6. **Make it actionable.** Each finding has a severity (`blocker`, `should-fix`, or `nit`), evidence (URL or report, source, and date range), confidence, a rule reference, and a proposed owner: the code agent (a ticket draft), the UX agent (an IA or label note), the client lead (a content or policy question), or the devops agent (a security issue from first-party search). Draft tickets through [`ticket`](../ticket/SKILL.md) only when the asker has said to. Otherwise list them under Recommended actions.
+7. **Write the run record and deliver.** Write the run file to `<run-record>` in `<ops-record>` under `<write-rule>`. Deliver the [Report](#report) to `<destination>`: new blockers first, then still open, then fixed. When first-party search and analytics was missing, always deliver, with the low-confidence note. When nothing changed, no finding still needs action, first-party search and analytics was present, this is not a baseline run, and `<quiet-when-empty>` is `yes`, stay silent. A client-ready version is a new draft for the client lead, only when the passport or the asker asked for one.
 
 ## Run record
 
@@ -119,7 +108,7 @@ Use these headings, in this order. Do not add a Health section. Example.com is a
 
 ## Organic traffic and keyword trends
 | name | this-period | comparison-period | source | date-range | confidence |
-| clicks |  |  | search console |  |  |
+| clicks |  |  | first-party |  |  |
 | impressions |  |  |  |  |  |
 | average position |  |  |  |  |  |
 
@@ -164,7 +153,7 @@ Every figure names its source and date range. A missing figure is `no data`, not
 
 - **No file at `<run-record>`.** This run is the baseline. Set `baseline: yes` and `baseline-reason: first run` or `record missing`. Mark every current finding `baseline`. The report says this run is the baseline. Do not use New, Still open, or Fixed. Do not stay silent.
 - **File exists but is unreadable** (not this shape, Findings table missing, or the file cannot be parsed). Do not guess previous findings. Set `baseline: yes` and `baseline-reason: record unreadable`. Say so in Summary and Sources unavailable. Then treat it as a first run.
-- **`seo-snapshot` seed.** When `<run-record>` is missing or unreadable, and `<snapshot>` is set and readable for the same `<domain>`, use that report as the previous run. Set `previous-source: snapshot` and `baseline: no`. Map its Technical and crawl issues and Top 5 issues into the open set, building `id` values with the same `kind|url` rule. Map its Organic traffic and keyword trends and Top pages into the previous metrics. An issue that cannot be mapped stays unmatched previous; do not invent a match. Then diff as a normal run. If `<snapshot>` is set but unreadable or is for another domain, ignore it, say so, and fall back to a first run.
+- **`seo-snapshot` seed.** When `<run-record>` is missing or unreadable, and `<snapshot>` is set and readable for the same `<domain>`, use that report as the previous run. Set `previous-source: snapshot` and `baseline: no`. Map its Technical and crawl issues and Top 5 issues into the open set, building `id` values with the same `kind|url` rule. Map its Organic traffic and keyword trends, Top pages, SERP features, and Answer-engine visibility into the previous metrics. An issue that cannot be mapped stays unmatched previous; do not invent a match. Then diff as a normal run. If `<snapshot>` is set but unreadable or is for another domain, ignore it, say so, and fall back to a first run.
 
 ## Report
 
@@ -172,7 +161,7 @@ A short report. Headings in this order. Omit an empty New, Still open, or Fixed 
 
 ### Summary
 
-One short paragraph: the domain, the period, whether this run is the baseline, and the main search or answer-engine change, or the count of new, still-open, and fixed findings.
+One short paragraph: the domain, the period, whether this run is the baseline, and the main search or answer-engine change, or the count of new, still-open, and fixed findings. When first-party search and analytics was missing, say that traffic and indexing figures are low confidence.
 
 ### What changed
 
@@ -208,7 +197,7 @@ Outcomes that could become tickets for new and still-open findings, in the shape
 
 ### Sources unavailable
 
-One line, or a short list, naming each search or analytics source that was missing or failed. Name a missing source class from [Sources](#sources). If every source responded, write `none`.
+Each [source class](../../conventions/search-agent.md#source-classes) that was missing or failed. If every connected class responded, write `none`.
 
 ## Stop
 

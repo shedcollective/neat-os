@@ -16,10 +16,10 @@ One job each. If a step appears in more than one row, it is in the wrong playboo
 | --- | --- | --- | --- |
 | `search-brief` | Before UX or content work, on request | Target terms, intent, SERP features to aim for, questions answer engines should cite the site for, competitor gaps, recommendations for labels and slugs | Current live visibility, a pull request, scheduled deltas |
 | [`seo-snapshot`](../skills/seo-snapshot/SKILL.md) | On demand for one site | Current visibility: rankings, traffic, SERP features, answer-engine citations, crawl and index issues, backlinks, competitor gap when named | Target planning, a pull request, scheduled deltas |
-| `search-monitor` | Scheduled ([pull request #127](https://github.com/shedcollective/neat-os/pull/127)) | What changed or is still open since the last run, including SERP features and answer-engine citations | A full restatement of the snapshot, target planning, a pull request |
+| [`search-monitor`](../skills/search-monitor/SKILL.md) | Scheduled | What changed or is still open since the last run, including SERP features and answer-engine citations | A full restatement of the snapshot, target planning, a pull request |
 | `seo-geo-review` | A code agent pull request that touches a public web page | On-page readiness: indexability, metadata, structure, structured data, crawler and `llms.txt` policy, brief alignment | Keyword research, live visibility, scheduled monitoring, performance |
 
-[`search-brief`](../skills/search-brief/SKILL.md), [`seo-geo-review`](../skills/seo-geo-review/SKILL.md), and [`seo-snapshot`](../skills/seo-snapshot/SKILL.md) land in this stack. `search-monitor` is [pull request #127](https://github.com/shedcollective/neat-os/pull/127). Point at [Evidence](#evidence), [Settings](#settings), [Source classes](#source-classes), [SERP features](#serp-features), and [Answer-engine visibility](#answer-engine-visibility) from those playbooks. Do not copy the rules.
+[`search-brief`](../skills/search-brief/SKILL.md), [`seo-geo-review`](../skills/seo-geo-review/SKILL.md), [`seo-snapshot`](../skills/seo-snapshot/SKILL.md), and [`search-monitor`](../skills/search-monitor/SKILL.md) land in this stack. Point at [Evidence](#evidence), [Settings](#settings), [Source classes](#source-classes), [SERP features](#serp-features), and [Answer-engine visibility](#answer-engine-visibility) from those playbooks. Do not copy the rules.
 
 ## Split with other roles
 

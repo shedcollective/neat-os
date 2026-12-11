@@ -880,6 +880,7 @@ for (const [rel, needle] of [
   ['skills/search-brief/SKILL.md', 'conventions/search-agent.md'],
   ['skills/seo-geo-review/SKILL.md', 'conventions/search-agent.md'],
   ['skills/seo-snapshot/SKILL.md', 'conventions/search-agent.md'],
+  ['skills/search-monitor/SKILL.md', 'conventions/search-agent.md'],
 ]) {
   const text = read(rel);
   if (!text.includes(needle)) {

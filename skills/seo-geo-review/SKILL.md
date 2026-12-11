@@ -22,7 +22,7 @@ No routine. It runs when `assurance` runs on a pull request that touches a publi
 
 - Keyword research, intent, or target SERP features (that is [`search-brief`](../search-brief/SKILL.md)).
 - An on-demand read of current visibility (that is [`seo-snapshot`](../seo-snapshot/SKILL.md)).
-- Scheduled monitoring of what changed (that is `search-monitor`, [issue #48](https://github.com/shedcollective/neat-os/issues/48)).
+- Scheduled monitoring of what changed (that is [`search-monitor`](../search-monitor/SKILL.md)).
 - Accessibility (that is `a11y-review` when it exists, otherwise the assurance Accessibility row).
 - Performance, Core Web Vitals, uptime, or hosting (assurance Performance row, devops agent).
 
