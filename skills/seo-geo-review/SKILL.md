@@ -8,7 +8,7 @@ description: >-
 
 # seo-geo-review
 
-Check a product pull request against search and answer-engine on-page readiness. The **search agent** owns and runs this checklist. Follow [conventions/search-agent.md](../../conventions/search-agent.md). Evidence, source classes, SERP features, and answer-engine visibility are defined there. Do not restate them.
+Check a product pull request against search and answer-engine on-page readiness. The **search agent** owns and runs this checklist. Follow [search-shared.md](../search-shared.md). Evidence, source classes, SERP features, and answer-engine visibility are defined there. Do not restate them. Who may ask and sources live in the filled bot passport ([templates/agent/passport.md](../../templates/agent/passport.md)).
 
 This playbook covers **on-page readiness**: whether the changed pages can be indexed, can win the SERP features the brief named, and can be cited. It does not report current live visibility or target terms. Those are [`seo-snapshot`](../seo-snapshot/SKILL.md) and [`search-brief`](../search-brief/SKILL.md).
 
@@ -28,7 +28,7 @@ It runs on demand, or from a search agent listener on the product repository, be
 
 ## Settings
 
-This playbook takes a product pull request: URL, head SHA, linked ticket, and a preview URL when one exists. It reads the Search slot in `.agents/project.md`. Shared names are in [conventions/search-agent.md](../../conventions/search-agent.md#settings). It does not take `<domain>` or `<period>`. Shared evidence rules are in [conventions/search-agent.md](../../conventions/search-agent.md#evidence).
+This playbook takes a product pull request: URL, head SHA, linked ticket, and a preview URL when one exists. It reads the Search slot in `.agents/project.md`. Shared names are in [search-shared.md](../search-shared.md#settings). It does not take `<domain>` or `<period>`. Shared evidence rules are in [search-shared.md](../search-shared.md#evidence).
 
 ## Steps
 
@@ -37,7 +37,7 @@ Copy this list into the todo list. A skipped step stays, with a `skip:` reason.
 1. **Scope and plan.** List the routes, templates, and components the diff touches, plus shared head, robots, sitemap, and redirect files when touched. Read the project Search slot and the linked search brief or IA plan. Empty slot: note it under Not checked. Do not invent a host, a policy, or a brief line.
 2. **Indexability.** Status codes, `robots` meta and `X-Robots-Tag`, `robots.txt`, canonical (host, protocol, trailing slash, self-reference), `hreflang` when there is more than one locale, permanent one-hop redirects for renamed or removed slugs, new routes in the sitemap, preview builds `noindex`, production builds not `noindex`.
 3. **Head and metadata.** One unique `<title>` and meta description per page, `lang` on `<html>`, Open Graph and social card tags.
-4. **Structure and content.** One `h1`, headings in order and matching the brief. Primary content in the server HTML, not only after client script. No accordion or tab that removes content from the HTML. Real `<a href>` links with descriptive text. Each new page has an internal link in. This is on-page readiness for [SERP features](../../conventions/search-agent.md#serp-features), not a live occupancy report.
+4. **Structure and content.** One `h1`, headings in order and matching the brief. Primary content in the server HTML, not only after client script. No accordion or tab that removes content from the HTML. Real `<a href>` links with descriptive text. Each new page has an internal link in. This is on-page readiness for [SERP features](../search-shared.md#serp-features), not a live occupancy report.
 5. **Structured data.** JSON-LD with schema.org types that match visible content. No markup for content that is not on the page. Name the validator, or write `needs validation`.
 6. **Answer-engine readiness.** AI crawler rules match the project's stated policy. `llms.txt` only when the project opted in. Content clarity for citation: the answer near the top, entities named in full, dates and authorship where the page type needs them. Advise only. Never rewrite client copy. Do not report whether an engine cites the site today. That is [`seo-snapshot`](../seo-snapshot/SKILL.md).
 7. **Brief alignment.** Title, `h1`, and slug against the brief. No new figures here. Cite the brief. No brief: note it under Not checked.

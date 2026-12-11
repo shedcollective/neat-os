@@ -867,7 +867,7 @@ for (const sentence of [
 for (const [rel, needle] of [
   ['skills/search-brief/SKILL.md', 'search-shared.md'],
   ['skills/search-brief/SKILL.md', 'It does not use `<ops-record>`, `<write-rule>`, or `<quiet-when-empty>`'],
-  ['skills/seo-geo-review/SKILL.md', 'conventions/search-agent.md'],
+  ['skills/seo-geo-review/SKILL.md', 'search-shared.md'],
   ['skills/seo-geo-review/SKILL.md', 'Post or replace one comment'],
 ]) {
   const text = read(rel);
