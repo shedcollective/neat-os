@@ -8,11 +8,11 @@ description: >-
 
 # search-monitor
 
-Watch one public website for search-engine and answer-engine problems. The **search agent** runs this playbook from a routine. Each run compares this run with the last and reports only what changed or still needs action. Follow [conventions/search-agent.md](../../conventions/search-agent.md). Evidence, shared settings, source classes, SERP features, and answer-engine visibility are defined there. Do not restate them.
+Watch one public website for search-engine and answer-engine problems. The **search agent** runs this playbook from a routine. Each run compares this run with the last and reports only what changed or still needs action. Follow [search-shared.md](../search-shared.md). Evidence, shared settings, source classes, SERP features, and answer-engine visibility are defined there. Do not restate them.
 
-This playbook covers **changes**: findings newly won, still open, or fixed since the last run, including SERP features and answer-engine citations. It does not restate a full snapshot or plan targets. The split is [Playbook split](../../conventions/search-agent.md#playbook-split).
+This playbook covers **changes**: findings newly won, still open, or fixed since the last run, including SERP features and answer-engine citations. It does not restate a full snapshot or plan targets. The split is [Playbook split](../search-shared.md#playbook-split).
 
-Connectors, sites, schedules, and who may ask live in that agent's passport. This file is the method only. An [`seo-snapshot`](../seo-snapshot/SKILL.md) report may seed the first baseline.
+Connectors, sites, schedules, and who may ask live in the filled bot passport ([templates/agent/passport.md](../../templates/agent/passport.md)). This file is the method only. An [`seo-snapshot`](../seo-snapshot/SKILL.md) report may seed the first baseline.
 
 A team bot does not run this without a filled bot passport ([docs/team-setup.md](../../docs/team-setup.md#team-bots)).
 
@@ -31,7 +31,7 @@ A team bot does not run this without a filled bot passport ([docs/team-setup.md]
 
 ## Settings
 
-Shared names are in [conventions/search-agent.md](../../conventions/search-agent.md#settings) and [conventions/routine-settings.md](../../conventions/routine-settings.md). This playbook uses `<domain>`, `<period>`, `<competitors>`, `<ops-record>`, `<timezone>`, `<destination>`, `<connectors>`, `<write-rule>`, and `<quiet-when-empty>`. Optional `<locale>` and `<region>` follow that table: required only for `search-brief`. First-party search and analytics is optional. When it is missing, mark the run low confidence and continue. If a required setting is missing, ask once and stop ([never-invent-facts](../../principles/never-invent-facts.md)).
+Shared names are in [search-shared.md](../search-shared.md#settings) and [conventions/routine-settings.md](../../conventions/routine-settings.md). This playbook uses `<domain>`, `<period>`, `<competitors>`, `<ops-record>`, `<timezone>`, `<destination>`, `<connectors>`, `<write-rule>`, and `<quiet-when-empty>`. Optional `<locale>` and `<region>` follow that table: required only for `search-brief`. First-party search and analytics is optional. When it is missing, mark the run low confidence and continue. If a required setting is missing, ask once and stop ([never-invent-facts](../../principles/never-invent-facts.md)).
 
 These settings belong to this playbook. Prefer the request over the passport. Do not invent a domain or a competitor.
 
@@ -47,11 +47,11 @@ These settings belong to this playbook. Prefer the request over the passport. Do
 
 ## Source classes
 
-The three optional classes are in [conventions/search-agent.md](../../conventions/search-agent.md#source-classes). Each missing class goes under `Sources unavailable` and the run continues. When first-party search and analytics is missing, mark traffic, indexing, and position figures `no data` with low confidence, and say so in Summary. Do not invent a figure a missing class would have supplied.
+The three optional classes are in [search-shared.md](../search-shared.md#source-classes). Each missing class goes under `Sources unavailable` and the run continues. When first-party search and analytics is missing, mark traffic, indexing, and position figures `no data` with low confidence, and say so in Summary. Do not invent a figure a missing class would have supplied.
 
 ## Hard rules
 
-Shared evidence is in [conventions/search-agent.md](../../conventions/search-agent.md#evidence). This playbook also:
+Shared evidence is in [search-shared.md](../search-shared.md#evidence). This playbook also:
 
 - **Passes security issues** that first-party search reports to the devops agent. Do not handle them here. Record them in the run record with owner devops agent so the next run can mark them still open or fixed.
 - **Does not send the report to a client.** Deliver to `<destination>` (default: the asker's chat) ([keep-human-gates](../../principles/keep-human-gates.md)). A client-ready draft is for the client lead only, and only when the passport or the asker asked for one. The client lead sends it.
@@ -66,7 +66,7 @@ Copy this list into the todo list. A skipped step stays, with a `skip:` reason. 
 1. **Load the last run.** Confirm `<ops-record>` and read `<run-record>`. Follow [Run record](#run-record) for a missing file, an unreadable file, a first run, and an `seo-snapshot` seed. Resolve `<period>` in `<timezone>`. If `<ai-crawler-policy>` or `<llms-txt-opt-in>` is empty, read the Search slot defaults. If `<domain>`, `<ai-crawler-policy>`, `<llms-txt-opt-in>`, `<page-cap>`, or `<run-record>` is still missing, ask once and stop.
 2. **First-party search and analytics.** This class is optional. When it is on `<connectors>`: indexing status and the reasons pages are not indexed, sitemap status, manual actions, and clicks, impressions, and position for top pages and queries for the period against the comparison period. Positions are first-party search data, not a rank-tracking product. Pass a security issue to the devops agent. Skip performance and Core Web Vitals reports. When the class is missing, list it under `Sources unavailable`, write `skip: no first-party search and analytics`, mark those figures `no data` with low confidence, mark the run low confidence, and continue.
 3. **SEO data source.** When this class is on `<connectors>`: rankings, backlinks, and a site audit or polite crawl within `<page-cap>` (indexability status codes only: 404, 410, 3xx, `noindex`; broken internal links, redirect chains, canonicals, titles and descriptions, `h1`, structured data errors, orphan pages, `hreflang`, sitemap against the crawl). Do not treat uptime, response time, or performance as search findings; those belong to the devops agent. When the class is missing, write it under `Sources unavailable` and `skip: no SEO data source`.
-4. **SERP features and answer-engine visibility.** This step is not only on-page GEO hygiene. When the SERP and AI-visibility class is on `<connectors>`: whether `<domain>` is cited in AI overviews and in LLM answers, for which questions, and whether citations were [gained, still held, or lost](../../conventions/search-agent.md#answer-engine-visibility) against `<competitors>`; and [SERP feature](../../conventions/search-agent.md#serp-features) changes for those questions. Date each observation. Questions come from `<search-brief>` when it is set, otherwise from the questions the source already tracks for `<domain>`. Do not invent a question. When `<competitors>` is empty, skip competitor gain or loss and write `skip: no competitors named`. When the class is missing, write it under `Sources unavailable` and `skip: no SERP and AI-visibility data source`. Also compare `robots.txt` AI crawler rules with `<ai-crawler-policy>`, and `llms.txt` with `<llms-txt-opt-in>` (`yes` means the file should be present and useful; `no` means the run only notes whether a file exists, and never adds one). Never change a policy. On-page hygiene is not a substitute for citation and SERP-feature readings.
+4. **SERP features and answer-engine visibility.** This step is not only on-page GEO hygiene. When the SERP and AI-visibility class is on `<connectors>`: whether `<domain>` is cited in AI overviews and in LLM answers, for which questions, and whether citations were [gained, still held, or lost](../search-shared.md#answer-engine-visibility) against `<competitors>`; and [SERP feature](../search-shared.md#serp-features) changes for those questions. Date each observation. Questions come from `<search-brief>` when it is set, otherwise from the questions the source already tracks for `<domain>`. Do not invent a question. When `<competitors>` is empty, skip competitor gain or loss and write `skip: no competitors named`. When the class is missing, write it under `Sources unavailable` and `skip: no SERP and AI-visibility data source`. Also compare `robots.txt` AI crawler rules with `<ai-crawler-policy>`, and `llms.txt` with `<llms-txt-opt-in>` (`yes` means the file should be present and useful; `no` means the run only notes whether a file exists, and never adds one). Never change a policy. On-page hygiene is not a substitute for citation and SERP-feature readings.
 5. **Compare.** Mark each finding `new`, `still-open`, or `fixed` against the previous run, using the id rules in [Run record](#run-record). On a baseline run, mark every current finding `baseline` instead. Citation and SERP-feature rows diff the same way as crawl and first-party rows.
 6. **Make it actionable.** Each finding has a severity (`blocker`, `should-fix`, or `nit`), evidence (URL or report, source, and date range), confidence, a rule reference, and a proposed owner: the code agent (a ticket draft), the UX agent (an IA or label note), the client lead (a content or policy question), or the devops agent (a security issue from first-party search). Draft tickets through [`ticket`](../ticket/SKILL.md) only when the asker has said to. Otherwise list them under Recommended actions.
 7. **Write the run record and deliver.** Write the run file to `<run-record>` in `<ops-record>` under `<write-rule>`. Deliver the [Report](#report) to `<destination>`: new blockers first, then still open, then fixed. When first-party search and analytics was missing, always deliver, with the low-confidence note. When nothing changed, no finding still needs action, first-party search and analytics was present, this is not a baseline run, and `<quiet-when-empty>` is `yes`, stay silent. A client-ready version is a new draft for the client lead, only when the passport or the asker asked for one.
@@ -197,7 +197,7 @@ Outcomes that could become tickets for new and still-open findings, in the shape
 
 ### Sources unavailable
 
-Each [source class](../../conventions/search-agent.md#source-classes) that was missing or failed. If every connected class responded, write `none`.
+Each [source class](../search-shared.md#source-classes) that was missing or failed. If every connected class responded, write `none`.
 
 ## Stop
 
