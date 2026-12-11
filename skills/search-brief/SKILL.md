@@ -22,7 +22,7 @@ A team bot does not run this without a filled bot passport ([docs/team-setup.md]
 ## When not to use
 
 - Deciding navigation or labels. That is the UX agent, using this brief.
-- Checking a pull request. That is `seo-geo-review`.
+- Checking a pull request. That is [`seo-geo-review`](../seo-geo-review/SKILL.md).
 - An on-demand read of current visibility. That is `seo-snapshot` ([pull request #120](https://github.com/shedcollective/neat-os/pull/120)).
 - Scheduled monitoring of what changed. That is `search-monitor` ([issue #48](https://github.com/shedcollective/neat-os/issues/48)).
 - Uptime, hosting, performance, or Core Web Vitals. Those belong to the devops agent.

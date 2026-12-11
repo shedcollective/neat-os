@@ -878,11 +878,16 @@ for (const sentence of [
 
 for (const [rel, needle] of [
   ['skills/search-brief/SKILL.md', 'conventions/search-agent.md'],
+  ['skills/seo-geo-review/SKILL.md', 'conventions/search-agent.md'],
 ]) {
   const text = read(rel);
   if (!text.includes(needle)) {
     fail(`${rel} must point at ${needle}`);
   }
+}
+const assuranceSkill = read('skills/assurance/SKILL.md');
+if (!assuranceSkill.includes('| Search |') || !assuranceSkill.includes('seo-geo-review')) {
+  fail('skills/assurance/SKILL.md must run seo-geo-review and carry a Search row');
 }
 
 for (const [rel, refuse] of [

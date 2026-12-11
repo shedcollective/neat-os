@@ -129,6 +129,7 @@ A design system the design agent builds follows these rules:
 | design agent | [`naming-and-voice`](../skills/naming-and-voice/SKILL.md) | Naming options with rationale, clash and domain checks, and tone-of-voice drafts |
 | design agent | [`design-handoff`](../skills/design-handoff/SKILL.md) | Figma link, PNGs, spec, and open decisions on the Jira ticket. Code as a ticket |
 | assurance agent | [`design-qa`](../skills/design-qa/SKILL.md) | Comment visual diffs between a built page and its Figma frames. Reads `tokens.json` |
+| assurance agent | [`seo-geo-review`](../skills/seo-geo-review/SKILL.md) | Search checklist on a public web page. The search agent owns it |
 | UX agent | [`ux-audit`](../skills/ux-audit/SKILL.md) | Ranked findings on a whole flow, each with a named principle and an evidence label. Report only |
 | UX agent | [`research-synthesis`](../skills/research-synthesis/SKILL.md) | Themes, sourced quotes, and opportunities, with no personal data |
 | UX agent | [`wireframes`](../skills/wireframes/SKILL.md) | IA package and clickable greyscale wireframe in a dedicated throwaway repository. Self-merge allowed there only |

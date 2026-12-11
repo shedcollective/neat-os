@@ -19,7 +19,7 @@ One job each. If a step appears in more than one row, it is in the wrong playboo
 | `search-monitor` | Scheduled ([issue #48](https://github.com/shedcollective/neat-os/issues/48)) | What changed or is still open since the last run, including SERP features and answer-engine citations | A full restatement of the snapshot, target planning, a pull request |
 | `seo-geo-review` | A code agent pull request that touches a public web page | On-page readiness: indexability, metadata, structure, structured data, crawler and `llms.txt` policy, brief alignment | Keyword research, live visibility, scheduled monitoring, performance |
 
-[`search-brief`](../skills/search-brief/SKILL.md) lands in this issue. `seo-geo-review` lands later in the same issue; until that file exists, the name is the playbook, not a path. `seo-snapshot` and `search-monitor` are built on their own branches. Point at [Evidence](#evidence), [Settings](#settings), [Source classes](#source-classes), [SERP features](#serp-features), and [Answer-engine visibility](#answer-engine-visibility) from those playbooks. Do not copy the rules.
+[`search-brief`](../skills/search-brief/SKILL.md) and [`seo-geo-review`](../skills/seo-geo-review/SKILL.md) land in this issue. `seo-snapshot` and `search-monitor` are built on their own branches. Point at [Evidence](#evidence), [Settings](#settings), [Source classes](#source-classes), [SERP features](#serp-features), and [Answer-engine visibility](#answer-engine-visibility) from those playbooks. Do not copy the rules.
 
 ## Split with other roles
 
