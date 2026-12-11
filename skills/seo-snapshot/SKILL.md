@@ -7,9 +7,11 @@ description: >-
 
 # seo-snapshot
 
-Write a short, sourced search report for one website. The **search agent** runs this playbook when a director asks. Connectors, routines, and who may ask live in that agent's passport. This file is the method only.
+Write a short, sourced search report for one website. The **search agent** runs this playbook when a director asks. Follow [conventions/search-agent.md](../../conventions/search-agent.md). Evidence, shared settings, source classes, SERP features, and answer-engine visibility are defined there. Do not restate them.
 
-Do not call the report site health. Uptime, hosting, performance, and Core Web Vitals belong to the devops agent. A later `search-monitor` run may use this report as a baseline. That playbook is proposed in [issue #48](https://github.com/shedcollective/neat-os/issues/48).
+This playbook covers **current visibility**: rankings, traffic, SERP features the site holds or loses now, whether answer engines cite it now, crawl and index issues, backlinks, and a competitor gap when named. It does not plan targets or report scheduled deltas. The split is [Playbook split](../../conventions/search-agent.md#playbook-split).
+
+Connectors, routines, and who may ask live in that agent's passport. This file is the method only. A later `search-monitor` run may use this report as a baseline ([pull request #127](https://github.com/shedcollective/neat-os/pull/127)).
 
 A team bot does not run this without a filled bot passport ([docs/team-setup.md](../../docs/team-setup.md#team-bots)).
 
@@ -19,45 +21,47 @@ A team bot does not run this without a filled bot passport ([docs/team-setup.md]
 
 ## When not to use
 
-- Checking a pull request against a search plan. That is `seo-geo-review`, proposed in [issue #46](https://github.com/shedcollective/neat-os/issues/46).
-- Scheduled monitoring that compares this run with the last. That is `search-monitor`, proposed in [issue #48](https://github.com/shedcollective/neat-os/issues/48).
+- Keyword research, intent, or target SERP features. That is [`search-brief`](../search-brief/SKILL.md).
+- Checking a pull request. That is [`seo-geo-review`](../seo-geo-review/SKILL.md).
+- Scheduled monitoring that compares this run with the last. That is `search-monitor` ([pull request #127](https://github.com/shedcollective/neat-os/pull/127)).
 - Uptime, hosting, certificates, response times, performance, or Core Web Vitals. Those belong to the devops agent.
 
 ## Settings
 
-The routine or passport supplies the shared names in [conventions/routine-settings.md](../../conventions/routine-settings.md): `<connectors>`, `<destination>`, and `<timezone>`. If a required setting is missing, ask once and stop ([never-invent-facts](../../principles/never-invent-facts.md)).
+Shared names are in [conventions/search-agent.md](../../conventions/search-agent.md#settings) and [conventions/routine-settings.md](../../conventions/routine-settings.md). This playbook uses `<domain>`, `<period>`, `<competitors>`, `<connectors>`, `<destination>`, and `<timezone>`. If a required setting is missing, ask once and stop ([never-invent-facts](../../principles/never-invent-facts.md)).
 
-These settings belong to this playbook. The asker may give them on the request. Prefer the request over the passport. Do not invent a domain, a competitor, or a focus.
+This setting belongs to this playbook. Prefer the request over the passport. Do not invent a domain, a competitor, or a focus.
 
 | Setting | Required | Meaning |
 | --- | --- | --- |
-| `<domain>` | yes | The website to report on, for example `example.com`. |
-| `<period>` | no | The comparison window. Default: the last 28 days against the 28 days before, in `<timezone>`. |
-| `<competitors>` | no | Competitor domains the asker named, for example `example.net`. Leave empty when none were named. |
 | `<focus>` | no | One of `technical`, `content`, or `rankings`. When set, lead the summary and the top 5 with that focus. Do not drop a step. |
+
+## Source classes
+
+The three optional classes are in [conventions/search-agent.md](../../conventions/search-agent.md#source-classes). This playbook reads all three for current visibility. A missing class goes under `Sources unavailable`. Do not invent a figure a missing class would have supplied.
 
 ## Hard rules
 
-- **Search only.** Do not report uptime, hosting, certificates, response times, performance, or Core Web Vitals. Do not title the report site health, and do not add a Health section.
-- **Never invent a figure** ([never-invent-facts](../../principles/never-invent-facts.md)). Every number names its source and date range. When there is no figure, write `no data`. Flag sampled, estimated, or partial data as low confidence.
-- **Do not pick competitors** the asker did not name.
-- **The asker's connectors only** (`<connectors>`). Name no product. Use whatever search data source and analytics the runner has. A missing source goes under Sources unavailable.
-- **Do not send the report to a client.** Deliver to `<destination>` (default: the asker's chat) ([keep-human-gates](../../principles/keep-human-gates.md)).
-- **Do not fix the site**, edit a CMS, submit URLs, or change a crawler policy. Do not promise rankings.
-- **Do not include revenue, rates, or billing amounts.**
-- **Do not create a ticket** unless the asker said to. Recommended actions are listed as outcomes. When the asker asks for tickets, follow [`ticket`](../ticket/SKILL.md) and [conventions/ticket-content.md](../../conventions/ticket-content.md).
+Shared evidence is in [conventions/search-agent.md](../../conventions/search-agent.md#evidence). This playbook also:
+
+- **Does not send the report to a client.** Deliver to `<destination>` (default: the asker's chat) ([keep-human-gates](../../principles/keep-human-gates.md)).
+- **Does not fix the site**, edit a CMS, submit URLs, or change a crawler policy. Do not promise rankings.
+- **Does not include revenue, rates, or billing amounts.**
+- **Does not create a ticket** unless the asker said to. Recommended actions are listed as outcomes. When the asker asks for tickets, follow [`ticket`](../ticket/SKILL.md) and [conventions/ticket-content.md](../../conventions/ticket-content.md).
 
 ## Steps
 
 Copy this list into the todo list. A skipped step stays, with a `skip:` reason.
 
 1. **Take the request.** Confirm a director asked, or that the passport allows this asker. Read `<domain>`, `<period>`, `<competitors>`, and `<focus>`. If `<domain>` is missing, ask once and stop. Resolve dates in `<timezone>`.
-2. **Technical and crawl issues.** From the search and crawl data on `<connectors>`: indexing, crawl errors, redirects, canonicals, `noindex`, structured data, and sitemap. Pass a security issue the source reports to the devops agent. Do not handle it here. Skip performance reports.
-3. **Organic traffic and keyword trends.** Clicks, impressions, and position for the period against the comparison period. Cite source and date range on every figure.
-4. **Top pages won and lost.** The pages whose organic traffic or position moved the most in the period.
-5. **Backlinks.** Referring domains gained and lost, and notable links, for the period. Cite source and date range.
-6. **Competitor gap.** Only when `<competitors>` is set. Topics, terms, or pages the named competitors cover and `<domain>` does not. Cite source and date. When `<competitors>` is empty, skip this step and write `skip: no competitors named`.
-7. **Write the report** in [Report](#report) and deliver it to `<destination>`.
+2. **Technical and crawl issues.** From the SEO data source when present: indexing, crawl errors, redirects, canonicals, `noindex`, structured data, and sitemap. Pass a security issue the source reports to the devops agent. Do not handle it here. Skip performance reports. When the class is missing, write it under `Sources unavailable` and `skip: no SEO data source`.
+3. **Organic traffic and keyword trends.** From first-party search and analytics when present: clicks, impressions, and position for the period against the comparison period. When the class is missing, write it under `Sources unavailable` and `skip: no first-party search and analytics`.
+4. **Top pages won and lost.** The pages whose organic traffic or position moved the most in the period. Skip when step 3 skipped.
+5. **Backlinks.** From the SEO data source when present: referring domains gained and lost, and notable links, for the period. When the class is missing, skip with the same reason as step 2.
+6. **SERP features.** Current occupancy: which [SERP features](../../conventions/search-agent.md#serp-features) the site holds or loses now, for which queries, against named competitors. From the SERP and AI-visibility data source. Name the feature. Do not invent a type the source does not report. When the class is missing, write it under `Sources unavailable` and `skip: no SERP and AI-visibility data source`.
+7. **Answer-engine visibility.** Current citations: whether the site is cited now in AI overviews and in LLM assistants, for which questions, against named competitors ([Answer-engine visibility](../../conventions/search-agent.md#answer-engine-visibility)). Same source class as step 6. When that class is missing, skip with the same reason. When `<competitors>` is empty, skip competitor comparison and write `skip: no competitors named`.
+8. **Competitor gap.** Only when `<competitors>` is set. Topics, terms, pages, SERP features, or citations the named competitors cover and `<domain>` does not. Cite source and date. When `<competitors>` is empty, skip this step and write `skip: no competitors named`.
+9. **Write the report** in [Report](#report) and deliver it to `<destination>`.
 
 When `<focus>` is set, still run every step. Put that focus first in the summary and in the top 5.
 
@@ -71,7 +75,15 @@ One short paragraph: the domain, the period, and the main search change. Name th
 
 ### What changed
 
-What moved in the period against the comparison period. Traffic, keywords, pages, backlinks, and crawl issues. Each figure has a source and a date range.
+What moved in the period against the comparison period. Traffic, keywords, pages, backlinks, crawl issues, SERP features, and answer-engine citations. Each figure has a source and a date range.
+
+### SERP features
+
+Current occupancy: feature, query, holder (`<domain>`, a named competitor, or `none`), source, date range, and confidence. Or the skip reason from step 6.
+
+### Answer-engine visibility
+
+Current citations: question, AI overview (`cited`, `not-cited`, or `no data`), LLM answers (`cited`, `not-cited`, or `no data`), competitors cited, source, date range, and confidence. Or the skip reason from step 7.
 
 ### Top 5 issues
 
@@ -90,8 +102,8 @@ Outcomes that could become tickets, in the shape [conventions/ticket-content.md]
 
 ### Sources unavailable
 
-One line, or a short list, naming each search or analytics source that was missing or failed. If every source responded, write `none`.
+Each [source class](../../conventions/search-agent.md#source-classes) that was missing or failed. If every connected class responded, write `none`.
 
 ## Stop
 
-Complete when the report is delivered to `<destination>`, or when a required setting or connector was missing and that was stated. Not complete if a figure was invented, the report was called site health, uptime or performance was reported as search, a competitor was invented, the report was sent to a client, or a ticket was created without the asker asking.
+Complete when the report is delivered to `<destination>`, or when a required setting was missing and that was stated. Not complete if a figure was invented, the report was called site health, uptime or performance was reported as search, a competitor was invented, the report was sent to a client, current visibility was written as a target, or a ticket was created without the asker asking.

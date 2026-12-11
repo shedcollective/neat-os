@@ -10,7 +10,7 @@ description: >-
 
 Check a code agent pull request against search and answer-engine on-page readiness. The **search agent** owns this checklist and changes it by pull request. The **assurance agent** runs it. Follow [conventions/search-agent.md](../../conventions/search-agent.md). Evidence, source classes, SERP features, and answer-engine visibility are defined there. Do not restate them.
 
-This playbook covers **on-page readiness**: whether the changed pages can be indexed, can win the SERP features the brief named, and can be cited. It does not report current live visibility or target terms. Those are `seo-snapshot` and `search-brief`.
+This playbook covers **on-page readiness**: whether the changed pages can be indexed, can win the SERP features the brief named, and can be cited. It does not report current live visibility or target terms. Those are [`seo-snapshot`](../seo-snapshot/SKILL.md) and [`search-brief`](../search-brief/SKILL.md).
 
 No routine. It runs when `assurance` runs on a pull request that touches a public web page.
 
@@ -21,7 +21,7 @@ No routine. It runs when `assurance` runs on a pull request that touches a publi
 ## When not to use
 
 - Keyword research, intent, or target SERP features (that is [`search-brief`](../search-brief/SKILL.md)).
-- An on-demand read of current visibility (that is `seo-snapshot`, [pull request #120](https://github.com/shedcollective/neat-os/pull/120)).
+- An on-demand read of current visibility (that is [`seo-snapshot`](../seo-snapshot/SKILL.md)).
 - Scheduled monitoring of what changed (that is `search-monitor`, [issue #48](https://github.com/shedcollective/neat-os/issues/48)).
 - Accessibility (that is `a11y-review` when it exists, otherwise the assurance Accessibility row).
 - Performance, Core Web Vitals, uptime, or hosting (assurance Performance row, devops agent).
@@ -39,7 +39,7 @@ Copy this list into the todo list. A skipped step stays, with a `skip:` reason.
 3. **Head and metadata.** One unique `<title>` and meta description per page, `lang` on `<html>`, Open Graph and social card tags.
 4. **Structure and content.** One `h1`, headings in order and matching the brief. Primary content in the server HTML, not only after client script. No accordion or tab that removes content from the HTML. Real `<a href>` links with descriptive text. Each new page has an internal link in. This is on-page readiness for [SERP features](../../conventions/search-agent.md#serp-features), not a live occupancy report.
 5. **Structured data.** JSON-LD with schema.org types that match visible content. No markup for content that is not on the page. Name the validator, or write `needs validation`.
-6. **Answer-engine readiness.** AI crawler rules match the project's stated policy. `llms.txt` only when the project opted in. Content clarity for citation: the answer near the top, entities named in full, dates and authorship where the page type needs them. Advise only. Never rewrite client copy. Do not report whether an engine cites the site today. That is `seo-snapshot`.
+6. **Answer-engine readiness.** AI crawler rules match the project's stated policy. `llms.txt` only when the project opted in. Content clarity for citation: the answer near the top, entities named in full, dates and authorship where the page type needs them. Advise only. Never rewrite client copy. Do not report whether an engine cites the site today. That is [`seo-snapshot`](../seo-snapshot/SKILL.md).
 7. **Brief alignment.** Title, `h1`, and slug against the brief. No new figures here. Cite the brief. No brief: note it under Not checked.
 8. **Findings.** Each finding has a severity, a rule reference (the search engine's published guidance, the schema.org type, the `llms.txt` proposal, or the brief line), where, evidence, and a suggested patch as a `suggestion` or `diff` block.
 9. **Post or replace one detail comment** whose body starts `## SEO and GEO review`, edited in place for each head SHA. Review event `COMMENT` only. Never approve or request changes. The pack's Search row links to this comment.

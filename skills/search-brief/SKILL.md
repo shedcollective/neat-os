@@ -10,7 +10,7 @@ description: >-
 
 Write the keyword and question brief the UX agent uses when it plans IA or content. The **search agent** runs this playbook on request from the UX agent or a person. Follow [conventions/search-agent.md](../../conventions/search-agent.md). Evidence, shared settings, source classes, SERP features, and answer-engine visibility are defined there. Do not restate them.
 
-This playbook covers **target** terms, features, and questions. It does not report current live visibility. That is `seo-snapshot` ([pull request #120](https://github.com/shedcollective/neat-os/pull/120)).
+This playbook covers **target** terms, features, and questions. It does not report current live visibility. That is [`seo-snapshot`](../seo-snapshot/SKILL.md).
 
 A team bot does not run this without a filled bot passport ([docs/team-setup.md](../../docs/team-setup.md#team-bots)).
 
@@ -23,7 +23,7 @@ A team bot does not run this without a filled bot passport ([docs/team-setup.md]
 
 - Deciding navigation or labels. That is the UX agent, using this brief.
 - Checking a pull request. That is [`seo-geo-review`](../seo-geo-review/SKILL.md).
-- An on-demand read of current visibility. That is `seo-snapshot` ([pull request #120](https://github.com/shedcollective/neat-os/pull/120)).
+- An on-demand read of current visibility. That is [`seo-snapshot`](../seo-snapshot/SKILL.md).
 - Scheduled monitoring of what changed. That is `search-monitor` ([issue #48](https://github.com/shedcollective/neat-os/issues/48)).
 - Uptime, hosting, performance, or Core Web Vitals. Those belong to the devops agent.
 
