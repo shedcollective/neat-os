@@ -858,7 +858,7 @@ for (const sentence of [
   'search engines (SEO) and answer engines (AEO and GEO) only',
   'Never call the work site health',
   'Uptime, hosting, performance, and Core Web Vitals belong to the devops agent',
-  'assurance agent runs `seo-geo-review`; search agent owns the checklist',
+  'The search agent owns and runs `seo-geo-review`',
   'Never invent a figure',
   'Sources unavailable',
   'The asker\'s connectors only',
