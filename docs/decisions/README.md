@@ -40,3 +40,4 @@ Format: [0000-template.md](0000-template.md). `scripts/check-structure.js` asser
 | [0026](0026-capture-operations-events-as-they-happen.md) | Operations events are captured as they happen, and a stated decision is recorded as Proposed | Accepted |
 | [0027](0027-ux-findings-name-their-principle-and-evidence.md) | A UX finding names its principle and its evidence | Accepted |
 | [0028](0028-design-options-come-from-supplied-references.md) | Design options come from supplied references, and a new design playbook proves its difference | Accepted |
+| [0029](0029-specialist-owns-assurance-checklist.md) | A specialist role may own a checklist the assurance agent runs | Proposed |
