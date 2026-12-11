@@ -137,6 +137,17 @@ Do not invent a Packages registry, `NODE_AUTH_TOKEN`, or DeployHQ secrets.
    - The client's own names for environments, features and roles (for example "UAT" rather than "staging")?
    - Standing acceptance criteria every ticket carries (for example "Done when the change is on UAT and the client has signed it off")?
 
+   **Search** (projects with a public web front end only; the slot is in `.agents/project.md`. Skip when there is no public web front end, and write `none` on each bullet.)
+
+   - Canonical host (scheme, host, trailing-slash rule)?
+   - Locales and regions?
+   - Sitemap path?
+   - Robots and AI crawler policy? The client lead decides. Never an agent.
+   - `llms.txt` opt-in: yes or no?
+   - Link to the current search brief or IA plan?
+
+   Links and values only. Do not invent a policy or a host ([conventions/search-agent.md](../../conventions/search-agent.md)).
+
    **Do not ask**
 
    - Git workflow (git-flow vs trunk vs other). It is always **git-flow** — neat-os `conventions/git.md`. Write that into the project slots; do not offer a choice.
