@@ -6,7 +6,7 @@ updates:
       - "/packages/composer"
     schedule:
       interval: weekly
-    labels: [dependencies, security]
+    labels: [dependencies, security, php]
     assignees: [hellopablo]
     groups:
       composer-security:
@@ -23,7 +23,7 @@ updates:
       - "/packages/npm"
     schedule:
       interval: weekly
-    labels: [dependencies, security]
+    labels: [dependencies, security, npm]
     assignees: [shauunhimseelf]
     groups:
       npm-security:
@@ -38,7 +38,7 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
-    labels: [dependencies, security]
+    labels: [dependencies, security, github-actions]
     assignees: [hellopablo]
     groups:
       github-actions-security:
