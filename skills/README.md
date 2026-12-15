@@ -4,6 +4,8 @@ Each folder under `skills/` is one playbook. This page is the list.
 
 `scripts/check-structure.js` fails when a folder here has no row, or a row points at a folder that is not there.
 
+Search playbooks share [search-shared.md](search-shared.md). That file is reference, not a playbook, so it has no table row.
+
 ## Adoption
 
 Adoption playbooks (`init`, `gather`, `learn`) bring a repository into neat-os ([ADR-0002](../docs/decisions/0002-launch-skill-split.md)).
