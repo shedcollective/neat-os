@@ -12,7 +12,6 @@ updates:
     default-days: 5
   labels:
   - dependencies
-  - security
   - php
   assignees:
   - hellopablo
@@ -44,7 +43,6 @@ updates:
     default-days: 5
   labels:
   - dependencies
-  - security
   - npm
   assignees:
   - shauunhimseelf
@@ -80,7 +78,6 @@ updates:
     default-days: 5
   labels:
   - dependencies
-  - security
   - github-actions
   assignees:
   - hellopablo
