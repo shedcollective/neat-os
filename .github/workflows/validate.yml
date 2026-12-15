@@ -17,7 +17,7 @@ jobs:
       # The neutral-reference check reads the pull request title, body, branch, and commit messages when this is a pull_request.
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
