@@ -1,50 +1,73 @@
 version: 2
 updates:
-  - package-ecosystem: composer
-    directories:
-      - "/"
-      - "/packages/composer"
-    schedule:
-      interval: weekly
-    labels: [dependencies, security, php]
-    assignees: [hellopablo]
-    groups:
-      composer-security:
-        applies-to: security-updates
-        patterns: ["*"]
-      composer-minor-patch:
-        applies-to: version-updates
-        patterns: ["*"]
-        update-types: [minor, patch]
-
-  - package-ecosystem: npm
-    directories:
-      - "/"
-      - "/packages/npm"
-    schedule:
-      interval: weekly
-    labels: [dependencies, security, npm]
-    assignees: [shauunhimseelf]
-    groups:
-      npm-security:
-        applies-to: security-updates
-        patterns: ["*"]
-      npm-minor-patch:
-        applies-to: version-updates
-        patterns: ["*"]
-        update-types: [minor, patch]
-
-  - package-ecosystem: github-actions
-    directory: "/"
-    schedule:
-      interval: weekly
-    labels: [dependencies, security, github-actions]
-    assignees: [hellopablo]
-    groups:
-      github-actions-security:
-        applies-to: security-updates
-        patterns: ["*"]
-      github-actions-minor-patch:
-        applies-to: version-updates
-        patterns: ["*"]
-        update-types: [minor, patch]
+- package-ecosystem: composer
+  directories:
+  - "/"
+  - "/packages/composer"
+  schedule:
+    interval: weekly
+  open-pull-requests-limit: 5
+  cooldown:
+    default-days: 5
+  labels:
+  - dependencies
+  - security
+  - php
+  assignees:
+  - hellopablo
+  groups:
+    composer-minor-patch:
+      update-types:
+      - minor
+      - patch
+  ignore:
+  - dependency-name: elasticsearch/elasticsearch
+    update-types:
+    - version-update:semver-major
+- package-ecosystem: npm
+  directories:
+  - "/"
+  - "/packages/npm"
+  schedule:
+    interval: weekly
+  open-pull-requests-limit: 5
+  cooldown:
+    default-days: 5
+  labels:
+  - dependencies
+  - security
+  - npm
+  assignees:
+  - shauunhimseelf
+  groups:
+    npm-minor-patch:
+      update-types:
+      - minor
+      - patch
+  ignore:
+  - dependency-name: "@types/node"
+    update-types:
+    - version-update:semver-major
+  - dependency-name: "@elastic/elasticsearch"
+    update-types:
+    - version-update:semver-major
+  - dependency-name: elasticsearch
+    update-types:
+    - version-update:semver-major
+- package-ecosystem: github-actions
+  directory: "/"
+  schedule:
+    interval: weekly
+  open-pull-requests-limit: 5
+  cooldown:
+    default-days: 5
+  labels:
+  - dependencies
+  - security
+  - github-actions
+  assignees:
+  - hellopablo
+  groups:
+    github-actions:
+      patterns:
+      - "*"
