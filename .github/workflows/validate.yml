@@ -2,6 +2,8 @@ name: Validate neat-os
 
 on:
   push:
+    # Other branches are checked by the pull_request run, so a push run there would repeat it.
+    branches: [main, develop]
   pull_request:
     # edited: a new title or body is checked again.
     types: [opened, edited, reopened, synchronize]
