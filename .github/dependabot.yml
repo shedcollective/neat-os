@@ -19,6 +19,8 @@ updates:
       update-types:
       - minor
       - patch
+      patterns:
+      - "*"
     composer-security-minor-patch:
       applies-to: security-updates
       patterns:
@@ -49,6 +51,8 @@ updates:
       update-types:
       - minor
       - patch
+      patterns:
+      - "*"
     npm-security-minor-patch:
       applies-to: security-updates
       patterns:
