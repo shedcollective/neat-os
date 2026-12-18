@@ -25,3 +25,6 @@ yarn.lock @shauunhimseelf
 /resources/js/ @shauunhimseelf
 /resources/css/ @shauunhimseelf
 /frontend/ @shauunhimseelf
+
+# Agent tooling is not code-owned
+/.agents/
