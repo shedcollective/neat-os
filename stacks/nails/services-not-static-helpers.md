@@ -25,5 +25,3 @@ Adding or changing application logic in a Nails app that reads or writes through
 ## Stop
 
 If the code is a pure utility or a small value object with no model, query, or service dependency, keep it in `Helpers\*`. Do not register a service that only wraps a pure function.
-
-**Source.** Recorded in the archive repository.

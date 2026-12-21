@@ -23,5 +23,3 @@ Building or changing a Nails admin screen whose controller needs a component vie
 ## Stop
 
 If the view belongs to one controller only, keep it in that controller's view folder and use `loadView()`. If the limit in `loadView()` itself should change, that is shared Nails admin behaviour: follow [fix-at-source.md](fix-at-source.md) for `nails/module-admin`.
-
-**Source.** Recorded in the archive repository.
