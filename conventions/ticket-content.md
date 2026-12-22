@@ -60,13 +60,15 @@ The What section holds the outcome for both classes. When the class is not yet c
 
 ## Acceptance criteria
 
-Acceptance criteria are how the client and the developer agree the ticket is finished. Each criterion is one line, starts with "Done when", names one observable result, and can be checked without reading code.
+Acceptance criteria are how the client and the developer agree the ticket is finished. Each criterion is one line, starts with "Done when", names one observable result, and can be checked without reading code. Every line must be empirically verifiable by the team against the build or staging or UAT environment before handoff. Do not write criteria that wait on client sign-off, third-party replies, or a post-release wait window. Client sign-off and release approval are workflow states, not acceptance criteria.
+
+Keep criteria proportional to the ticket. A single line is enough for a small change such as a copy update.
 
 Good: "Done when a customer on the order history page can download any past invoice as a PDF."
 
-Not acceptable: "Done when the PDF service is refactored" (describes work), "Done when it works" (not checkable), "Done when the invoice endpoint returns 200" (needs a developer to check).
+Not acceptable: "Done when the PDF service is refactored" (describes work), "Done when it works" (not checkable), "Done when the invoice endpoint returns 200" (needs a developer to check), "Done when the client has signed it off on UAT" (workflow state), "Done when support has had no reports for five working days after release" (post-release wait window).
 
-A project can add standing criteria that every ticket carries, such as "Done when the change is on UAT and the client has signed it off". Those live in the project's `.agents/project.md` under Tickets, and the playbook appends them.
+A project can list standing criteria in `.agents/project.md` under Tickets, such as "Done when the change is live on UAT and passes smoke checks". The playbook appends only the standing criteria that apply to the ticket, rather than padding every ticket with them.
 
 ## When the request is unclear
 
@@ -137,11 +139,9 @@ Out of scope
 - Invoices for orders placed before the site moved in 2024.
 
 Acceptance criteria
-- Done when a customer on the live site can download the invoice for any
-  past order from the orders page.
-- Done when the support inbox has had no new "cannot download invoice"
-  reports for five working days after release.
-- Done when the change is on UAT and the client contact has signed it off.
+- Done when a customer on UAT can download the invoice PDF for any past
+  order from the orders page in Chrome and Safari on desktop.
+- Done when the change is live on UAT and passes smoke checks.
 
 Links
 - Orders page on the live site: https://example.com/account/orders
@@ -172,7 +172,7 @@ What
 Customers can download the invoice for any past order.
 
 Acceptance criteria
-- Done when the change is on UAT and the client contact has signed it off.
+- Done when the change is live on UAT and passes smoke checks.
 ```
 
 How to replicate is left out because nobody knows the steps yet; the questions that would fill it sit under More information needed. The one acceptance criterion is the project's standing one; a criterion about the fix itself waits for the client contact's answers.
