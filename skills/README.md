@@ -8,6 +8,7 @@ A markdown file that sits directly under `skills/` (not in a folder) is a shared
 
 | File | Used by |
 | --- | --- |
+| [search-shared.md](search-shared.md) | [`search-brief`](search-brief/SKILL.md), [`seo-snapshot`](seo-snapshot/SKILL.md), [`search-monitor`](search-monitor/SKILL.md), and [`seo-geo-review`](seo-geo-review/SKILL.md) |
 | [visual-craft.md](visual-craft.md) | [`mockup`](mockup/SKILL.md), [`design-handoff`](design-handoff/SKILL.md), and the spacing and alignment items in [`wireframes`](wireframes/SKILL.md) |
 
 ## Adoption
