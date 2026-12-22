@@ -31,7 +31,7 @@ Company default: **git-flow** ([neat-os conventions/git.md](https://github.com/s
 - Integration branch: `develop` (PRs land here)
 - Production branch: `main`
 - Feature branches from `develop`, merge back to `develop`; hotfixes from `main`
-- Agents open PRs **into `develop` only**; humans merge. One feature in several steps is a stack ([conventions/git.md](https://github.com/shedcollective/neat-os/blob/develop/conventions/git.md))
+- Agents open PRs **into `develop` only**; humans merge, or explicitly ask an agent in chat to merge a named PR. One feature in several steps is a stack ([conventions/git.md](https://github.com/shedcollective/neat-os/blob/develop/conventions/git.md))
 - Commits: Conventional Commits (`feat|fix|chore|refactor|docs|test|style`) with the ticket key — Jira for client repos (`ACME-42`), GitHub Issues for OS repos (`GH-42`) ([conventions/tickets.md](https://github.com/shedcollective/neat-os/blob/develop/conventions/tickets.md)). An agent may reshape and force-push its own branch until review starts ([conventions/git.md](https://github.com/shedcollective/neat-os/blob/develop/conventions/git.md#commits)).
 - PR titles: `[<KEY>] <type>: <Title>` (lowercase Conventional Commits type, for example `[ACME-42] fix: Homepage nav colour`; when there is no ticket, omit the key and the brackets, for example `fix: Homepage nav colour`; stacked steps add `(<step>/<total>)` after the key; [conventions/git.md](https://github.com/shedcollective/neat-os/blob/develop/conventions/git.md#pr-titles))
 - Feature plans: `.agents/features/{{TICKET}}-overview.md` (ticket key lowercase in the filename, e.g. `acme-42-overview.md` / `gh-42-overview.md`; branch names stay lowercase with the `feature/` prefix, e.g. `feature/acme-42-checkout`)

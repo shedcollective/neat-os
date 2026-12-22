@@ -25,7 +25,7 @@ Steps 2 to 9 name the judgement: `pass`, `nit`, or `blocker`. Step 10 maps that 
 
 1. **Identify the pull request and the ticket.** Record the URL, the head SHA, the title, the body, and the author's login. Find the linked ticket (a Jira key, a GitHub issue, or both). No linked ticket is a blocker in the pack. Do not invent a key. If the pull request is still a draft, stop as [When to use](#when-to-use) says. When the author is a person, add `Author: @<login>` to the pack's Run line. When an automated agent opened the pull request, leave that tag out. Who else receives the results is the listener's routing, configured outside this repository, in the assurance agent's own config.
 
-2. **Check acceptance against the diff.** Read the diff and the ticket's acceptance criteria, including every line that starts "Done when". Judge each claim from the diff. The author's summary is not evidence on its own.
+2. **Check acceptance against the diff.** Read the diff and the ticket's acceptance criteria, including every line that starts "Done when". Judge each claim from the diff. The author's summary is not evidence on its own. If a ticket still has a workflow, sign-off, or post-release "Done when" line that cannot be judged from the diff, note it as outside PR scope rather than marking it a blocker.
 
 3. **Read conventions and the passport.** From the resolved neat-os tree, read `conventions/`. In the product repo, read `AGENTS.md` and `.agents/` when they exist (the passport). Note each convention break. If the passport is missing, say so in the row. Absence is not a pass. A missing passport with no broken convention is a `nit`. A convention the diff breaks is a `blocker`.
 

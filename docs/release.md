@@ -52,7 +52,7 @@ A tag is a promise that `npm install` of that tag works ([ADR-0010](decisions/00
 
 Before creating any tag:
 
-1. In a scratch project, run `npm install github:shedcollective/neat-os#<sha>` for the commit you intend to tag. It must succeed, and `require('@shedcollective/neat-os').skillsDir` must point at a folder that exists. CI does this on every push with `github.sha`, and on a pull request with the head commit (`github.event.pull_request.head.sha`), installing the repository the workflow runs in. The pull request merge commit is not a branch tip, so that install uses the head commit instead.
+1. In a scratch project, run `npm install github:shedcollective/neat-os#<sha>` for the commit you intend to tag. It must succeed, and `require('@shedcollective/neat-os').skillsDir` must point at a folder that exists. CI does this on a push to `main` or `develop` with `github.sha`, and on a pull request with the head commit (`github.event.pull_request.head.sha`), installing the repository the workflow runs in. The pull request merge commit is not a branch tip, so that install uses the head commit instead.
 2. After publishing, `release-smoke.yml` repeats the install from `#vX.Y.Z` and checks that `resolveConsume().mode` is `node_modules`.
 3. If a published tag fails this test, do not delete it, because a consumer may already have seen it. Publish the next patch tag and say in its release notes that it replaces the broken one.
 

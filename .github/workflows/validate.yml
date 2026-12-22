@@ -2,6 +2,8 @@ name: Validate neat-os
 
 on:
   push:
+    # Other branches are checked by the pull_request run, so a push run there would repeat it.
+    branches: [main, develop]
   pull_request:
     # edited: a new title or body is checked again.
     types: [opened, edited, reopened, synchronize]
@@ -17,8 +19,8 @@ jobs:
       # The neutral-reference check reads the pull request title, body, branch, and commit messages when this is a pull_request.
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - run: bash scripts/check

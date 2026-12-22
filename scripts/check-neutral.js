@@ -34,6 +34,8 @@ const root = path.resolve(__dirname, '..');
 const SELF = 'scripts/check-neutral.js';
 const PHRASE_EXEMPT = new Set(['conventions/neutral-reference.md']);
 const KEY_PREFIXES = new Set(['GH', 'ADR', 'ACME', 'TICKET']);
+// Standard names with a dash and a number, such as SHA-256 or ISO-8601, are not keys.
+const STANDARD_PREFIXES = new Set(['SHA', 'AES', 'ISO']);
 
 const BEGIN = '<!-- CURSOR_AGENT_PR_BODY_BEGIN -->';
 const END = '<!-- CURSOR_AGENT_PR_BODY_END -->';
@@ -95,7 +97,8 @@ function scan(rel, text, options = {}) {
     // An uppercase prefix and a number of at least two digits. One-digit forms
     // such as utf-8 and PSR-4 are standards, not keys.
     for (const match of line.matchAll(/\b([A-Z]{2,10})-(\d{2,})\b/g)) {
-      if (!KEY_PREFIXES.has(match[1].toUpperCase())) add(`ticket key ${match[0]}`);
+      const prefix = match[1].toUpperCase();
+      if (!KEY_PREFIXES.has(prefix) && !STANDARD_PREFIXES.has(prefix)) add(`ticket key ${match[0]}`);
     }
   });
   return hits;
@@ -203,6 +206,7 @@ function selfTest() {
     );
   }
   assertCase('not a ticket key', scan('t', 'utf-8 psr-4 PSR-4 v0-1 feature/gh-19-v0-1-0-batch'), false);
+  assertCase('standard is not a ticket key', scan('t', 'SHA-256 SHA-512 AES-256 ISO-8601'), false);
   assertCase('merge subject is not a ticket key', scan('t', 'merge: develop into feature/assurance-pack-comment-1511'), false);
   assertCase('not a slack id', scan('t', 'CODEOWNERS UNLICENSED GITHUB_WORKSPACE CANDIDATE'), false);
   assertCase('slack', scan('t', 'ping U0123456789'), true);
