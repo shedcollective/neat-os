@@ -47,7 +47,7 @@ Read by the `ticket` playbook when it creates or enhances a ticket. The shape an
 - Ticket site URL (Jira site, or the GitHub repo for an OS repo): awaiting interview
 - Default labels or components on a new ticket: awaiting interview
 - Client vocabulary (the client's names for environments, features, roles; e.g. "UAT" not "staging"): awaiting interview
-- Standing acceptance criteria every ticket carries (each starting "Done when"): awaiting interview
+- Standing acceptance criteria (each starting "Done when", applied where relevant, verifiable before handoff): awaiting interview
 
 ## Release
 
@@ -62,6 +62,17 @@ Read by the `release` playbook ([neat-os skills/release/SKILL.md](https://github
 - Hook install: awaiting interview
 - Notes surface: awaiting interview
 - Compose service: awaiting interview
+
+## Search
+
+Asked by `gather` on a project with a public web front end. **Links and values only.** The client lead decides robots and AI crawler policy, and the `llms.txt` opt-in. An agent never decides them. Write `none` when the project has no public web front end. Search playbooks read this slot ([neat-os skills/search-shared.md](https://github.com/shedcollective/neat-os/blob/develop/skills/search-shared.md#project-slots)).
+
+- Canonical host: awaiting interview
+- Locales and regions: awaiting interview
+- Sitemap path: awaiting interview
+- Robots and AI crawler policy: awaiting interview
+- `llms.txt` opt-in (yes or no): awaiting interview
+- Current search brief or IA plan: awaiting interview
 
 ## Company knowledge
 

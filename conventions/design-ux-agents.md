@@ -4,11 +4,11 @@
 
 These two are team agents, named by role. They are not coding agents in a product repository. Each has a bot passport before it runs ([docs/team-setup.md](../docs/team-setup.md#team-bots)). Filled passports live in the private operations record. Start from [templates/agent/passport.md](../templates/agent/passport.md).
 
-The design agent's job is to turn a brief into 2 to 3 Figma options, recommend one, and say why. The asker reviews them. The agent may proceed on its recommendation, so a design run can finish unattended. That job covers mockups, brand boards and styleguides, tokens and component libraries, visual systems for internal tools, and naming and tone of voice. Naming and tone of voice follow the same rule: 2 to 3 options and a recommendation. Brand capture from a public site is one of its tools. Every design request starts with [`design-brief`](../skills/design-brief/SKILL.md). Taste comes from the supplied brand kit and the references the asker supplied, not from the model's habits. Every option arrives with screenshots, not a Figma link alone. The steps are in [`mockup`](../skills/mockup/SKILL.md).
+The design agent's job is to turn a brief into 2 to 3 Figma options, recommend one, and say why. The asker reviews them. The agent may proceed on its recommendation, so a design run can finish unattended. That job covers mockups, brand boards and styleguides, tokens and component libraries, visual systems for internal tools, and naming and tone of voice. Naming and tone of voice follow the same rule: 2 to 3 options and a recommendation. Brand capture from a public site is one of its tools. Every design request starts with [`design-brief`](../skills/design-brief/SKILL.md). Taste comes from the supplied brand kit and the references the asker supplied, not from the model's habits. Every option arrives with screenshots, not a Figma link alone. The steps are in [`mockup`](../skills/mockup/SKILL.md). Self-check those drafts against [`visual-craft.md`](../skills/visual-craft.md).
 
 A new design playbook is accepted only with a with-versus-without comparison: one brief run with and without it, holding the brief, brand kit and references constant, with screenshots of both and a short account of the differences. A person checks the comparison against the references and decides whether the playbook earns its place.
 
-The UX agent's job is a heuristic and accessibility audit of a user's whole flow, research synthesis, and information architecture with clickable wireframes. Journeys, flows, wireframes, and WCAG work stay with the UX agent. Two beliefs shape it. Observed behaviour outranks assumptions: an audit finding names the principle it rests on and is labelled `heuristic (untested)` or `evidenced`, and only analytics, session recordings, or user testing make it `evidenced`. A coherent journey outranks an isolated screen. The steps are in [`ux-audit`](../skills/ux-audit/SKILL.md). Wireframes follow [Wireframe projects](#wireframe-projects).
+The UX agent's job is a heuristic and accessibility audit of a user's whole flow, research synthesis, and information architecture with clickable wireframes. Journeys, flows, wireframes, and WCAG work stay with the UX agent. Target terms, questions answer engines answer, and competitor gaps belong to the search agent ([skills/search-shared.md](../skills/search-shared.md#playbook-split)). The UX agent requests a `search-brief` instead of reading keyword or search data itself, and cites that brief as a lettered source. Two beliefs shape it. Observed behaviour outranks assumptions: an audit finding names the principle it rests on and is labelled `heuristic (untested)` or `evidenced`, and only analytics, session recordings, or user testing make it `evidenced`. A coherent journey outranks an isolated screen. The steps are in [`ux-audit`](../skills/ux-audit/SKILL.md). Wireframes follow [Wireframe projects](#wireframe-projects).
 
 Visual QA of a built page against Figma frames is [`design-qa`](../skills/design-qa/SKILL.md). That playbook **belongs to the assurance role**. It is not part of the design agent's job. It reads the `tokens.json` linked from `.agents/project.md` ([Design system links](#design-system-links)).
 
@@ -74,7 +74,7 @@ A wireframe project turns a brief into an IA package and a clickable greyscale w
 - **Sources register and decisions log.** `docs/00-sources.md` letters every source and states which one wins on which question. Each round of feedback is a new lettered source. `docs/06-decisions-log.md` numbers every decision (`D-<n>`) with its source and a fallback. Open items sit in one list.
 - **Simple first.** Menus carry labels only. The explanation goes on the pages. Report the link and word count of each open menu. The mock has no banners, toggles, or notes on the canvas. Annotation lives in a sidebar.
 - **Named units.** A small set of interaction types, one shape each. Buttons do actions, links go places, filters are not tags, a static box is not a card. Name every component in a library page. The sidebar inventory is generated from the page markup.
-- **Search-friendly labels.** Prefer what a prospect would search for. Keep a coined client term with a plain line beneath it if the client wants it. A rename keeps the old term on the page, redirects the old slug, and waits for the client to confirm. Keyword volumes cite tool, region, and date. None are invented.
+- **Search-friendly labels.** Request a `search-brief` from the search agent before planning labels. Do not read keyword or search data yourself. Prefer what a prospect would search for. Keep a coined client term with a plain line beneath it if the client wants it. A rename keeps the old term on the page, redirects the old slug, and waits for the client to confirm. Keyword volumes cite tool, region, and date. None are invented. The brief supplies those figures.
 - **Visible content.** No accordions or tabs that hide content from crawlers. Filters change what is shown, not what is in the HTML.
 - **Mobile and access from the first pass.** A mobile menu, keyboard use, focus order, and real buttons, checked in a headless browser.
 - **Volatile names in one constant**, with a redirect and a build guard against leaks.
@@ -82,6 +82,7 @@ A wireframe project turns a brief into an IA package and a clickable greyscale w
 - **One generated build.** Pages, the component library, and the sidebar come from one build script. No hand-edited output. The build fails on a broken link, an unknown component, or a banned word.
 - **Preview in the throwaway repository.** Review happens on the branch preview. Self-merge is allowed there only. A preview-only branch in any other repository is labelled do not merge.
 - **One fresh eye.** An independent review uses one or two reviewers with one rubric, then one synthesis. On a past project, six parallel reviewers on one question opened six near-duplicate pull requests, and five closed unmerged.
+- **Visual craft.** Greyscale mocks still use the spacing and alignment items in [`visual-craft.md`](../skills/visual-craft.md). Colour, type, and shadow items wait for the branded pass.
 - **Branded pass is the design agent's.** Skinning wireframes with a brand is a preview branch at most, owned by the design agent, and lists the brand gaps it found (contrast, type scale, states) for the asker.
 
 ## Client-owned Figma files
@@ -98,7 +99,7 @@ Filled passports and other operations material still live in the private operati
 
 Connectors are always the **asker's own**. Never another person's. Never use a team secret. Credentials stay in environment variables ([never-store-secrets.md](never-store-secrets.md)).
 
-Design reads Figma, Google Drive, Slack (read), GitHub (read), and Jira (handoff tickets). UX reads Figma, FigJam, Jira, Google Drive, meeting transcripts, Slack (read), email threads the asker points to (read), GitHub (read), whiteboard exports the asker supplies, and keyword or search data (read). Keyword figures cite their source (tool, region, and date). None are invented. UX writes generated HTML only through a cloud coding agent, in the dedicated throwaway wireframe repository the brief names.
+Design reads Figma, Google Drive, Slack (read), GitHub (read), and Jira (handoff tickets). UX reads Figma, FigJam, Jira, Google Drive, meeting transcripts, Slack (read), email threads the asker points to (read), GitHub (read), and whiteboard exports the asker supplies. Keyword or search data belongs to the search agent. The UX agent requests a `search-brief` and cites it as a lettered source. Keyword volumes cite tool, region, and date. None are invented. UX writes generated HTML only through a cloud coding agent, in the dedicated throwaway wireframe repository the brief names.
 
 ## Figma connector
 
@@ -123,7 +124,7 @@ A design system the design agent builds follows these rules:
 | Role | Playbook | Does |
 | --- | --- | --- |
 | design agent | [`design-brief`](../skills/design-brief/SKILL.md) | Intake card: brand, audience, format, deadline, sources, and for mockups the brand kit and references. Checks the asker's Figma seat |
-| design agent | [`mockup`](../skills/mockup/SKILL.md) | 2 to 3 Figma options from the brand kit and references. Shape with `EXAMPLE DATA`, then real data. Self-check every PNG and deliver it with the option |
+| design agent | [`mockup`](../skills/mockup/SKILL.md) | 2 to 3 Figma options from the brand kit and references. Shape with `EXAMPLE DATA`, then real data. Self-check every PNG against [`visual-craft.md`](../skills/visual-craft.md) and deliver it with the option |
 | design agent | [`brand-from-site`](../skills/brand-from-site/SKILL.md) | Capture a public site's brand into a new Figma file |
 | design agent | [`brand-board-from-assets`](../skills/brand-board-from-assets/SKILL.md) | Extract a brand board from PDF or AI assets, then an open-decisions list |
 | design agent | [`naming-and-voice`](../skills/naming-and-voice/SKILL.md) | Naming options with rationale, clash and domain checks, and tone-of-voice drafts |
@@ -131,4 +132,6 @@ A design system the design agent builds follows these rules:
 | assurance agent | [`design-qa`](../skills/design-qa/SKILL.md) | Comment visual diffs between a built page and its Figma frames. Reads `tokens.json` |
 | UX agent | [`ux-audit`](../skills/ux-audit/SKILL.md) | Ranked findings on a whole flow, each with a named principle and an evidence label. Report only |
 | UX agent | [`research-synthesis`](../skills/research-synthesis/SKILL.md) | Themes, sourced quotes, and opportunities, with no personal data |
-| UX agent | [`wireframes`](../skills/wireframes/SKILL.md) | IA package and clickable greyscale wireframe in a dedicated throwaway repository. Self-merge allowed there only |
+| UX agent | [`wireframes`](../skills/wireframes/SKILL.md) | IA package and clickable greyscale wireframe in a dedicated throwaway repository. Self-merge allowed there only. Spacing and alignment items from [`visual-craft.md`](../skills/visual-craft.md) |
+| search agent | [`search-brief`](../skills/search-brief/SKILL.md) | Target terms, intent, SERP features, and questions for the UX agent. Inputs only |
+| search agent | [`seo-geo-review`](../skills/seo-geo-review/SKILL.md) | Search checklist on a product pull request. Posts one comment |

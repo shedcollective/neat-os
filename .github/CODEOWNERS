@@ -1,0 +1,30 @@
+# Default owner for everything
+* @hellopablo
+
+# Backend and PHP
+*.php @hellopablo
+composer.json @hellopablo
+composer.lock @hellopablo
+/app/ @hellopablo
+/config/ @hellopablo
+/database/ @hellopablo
+/routes/ @hellopablo
+/backend/ @hellopablo
+
+# Front end (after the backend rules, because later lines win)
+*.js @shauunhimseelf
+*.ts @shauunhimseelf
+*.jsx @shauunhimseelf
+*.tsx @shauunhimseelf
+*.vue @shauunhimseelf
+*.css @shauunhimseelf
+*.scss @shauunhimseelf
+package.json @shauunhimseelf
+package-lock.json @shauunhimseelf
+yarn.lock @shauunhimseelf
+/resources/js/ @shauunhimseelf
+/resources/css/ @shauunhimseelf
+/frontend/ @shauunhimseelf
+
+# Agent tooling is not code-owned
+/.agents/

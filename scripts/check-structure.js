@@ -51,6 +51,7 @@ const required = [
   'docs/decisions/README.md',
   'docs/decisions/0000-template.md',
   'skills/README.md',
+  'skills/visual-craft.md',
   'skills/init/SKILL.md',
   'skills/init/scripts/copy-templates.sh',
   'skills/init/scripts/resolve-consume.sh',
@@ -66,6 +67,7 @@ const required = [
   'templates/ops/bid-submission.md',
   'templates/agent/passport.md',
   'conventions/design-ux-agents.md',
+  'skills/search-shared.md',
   'templates/.agents/README.md',
   'templates/.agents/project.md',
   'templates/.agents/docs/.gitkeep',
@@ -262,6 +264,27 @@ if (playbookProblems.length) {
   fail(playbookProblems.join('\n'));
 }
 
+// Shared markdown files that sit directly under skills/ (not playbook
+// folders) are indexed on skills/README.md. They are not playbooks, so they
+// have no `| [name](name/SKILL.md) |` row. Folders stay the playbook list.
+const skillSharedFiles = fs
+  .readdirSync(skillsDir, { withFileTypes: true })
+  .filter((d) => d.isFile() && d.name.endsWith('.md') && d.name !== 'README.md')
+  .map((d) => d.name)
+  .sort();
+const skillsIndex = read('skills/README.md');
+for (const file of skillSharedFiles) {
+  if (!skillsIndex.includes(`(${file})`)) {
+    fail(`skills/README.md does not list shared file ${file}`);
+  }
+}
+
+for (const rel of ['skills/mockup/SKILL.md', 'skills/design-handoff/SKILL.md', 'skills/wireframes/SKILL.md']) {
+  if (!read(rel).includes('visual-craft.md')) {
+    fail(`${rel} must point at skills/visual-craft.md`);
+  }
+}
+
 // ticket writes to the ticket system only (ADR-0012): no script of its own,
 // and it never calls the scaffold or the evidence scan as a side effect.
 if (fs.existsSync(path.join(root, 'skills/ticket/scripts'))) {
@@ -330,6 +353,12 @@ if (!/^## Tickets$/m.test(ticketsSlotTemplate)) {
 }
 if (!/^## Release$/m.test(ticketsSlotTemplate)) {
   fail('templates/.agents/project.md must carry a Release slot for the release playbook to read');
+}
+if (!/^## Search$/m.test(ticketsSlotTemplate)) {
+  fail('templates/.agents/project.md must carry a Search slot for the search agent');
+}
+if (!ticketsSlotTemplate.includes('llms.txt') || !ticketsSlotTemplate.includes('AI crawler policy')) {
+  fail('templates/.agents/project.md Search slot must name robots and AI crawler policy and the llms.txt opt-in');
 }
 const releaseSkill = read('skills/release/SKILL.md');
 if (!/^disable-model-invocation:\s*true\s*$/m.test(releaseSkill)) {
@@ -746,10 +775,13 @@ for (const sentence of [
 }
 
 const passportTemplate = read('templates/agent/passport.md');
-for (const heading of ['## Job', '## Never', '## Human gates', '## Sources', '## Skills', '## Routines', '## Day file', '## Pin', '## Review']) {
+for (const heading of ['## Job', '## Who may ask', '## Never', '## Human gates', '## Sources', '## Skills', '## Routines', '## Day file', '## Pin', '## Review']) {
   if (!passportTemplate.includes(heading)) {
     fail(`templates/agent/passport.md missing ${heading}`);
   }
+}
+if (!passportTemplate.includes('connector sign-in, or env var name')) {
+  fail('templates/agent/passport.md Sources table must name credential as connector sign-in, or env var name');
 }
 for (const kind of ['OS playbook', 'passport enhancement', 'bot-only']) {
   if (!passportTemplate.includes(kind)) {
@@ -830,6 +862,56 @@ for (const sentence of [
   }
 }
 
+const searchShared = read('skills/search-shared.md');
+for (const sentence of [
+  'search engines (SEO) and answer engines (AEO and GEO) only',
+  'Never call the work site health',
+  'Uptime, hosting, performance, and Core Web Vitals belong to the devops agent',
+  'The search agent owns and runs `seo-geo-review`',
+  'Never invent a figure',
+  'Sources unavailable',
+  'The asker\'s connectors only',
+  'Do not pick competitors',
+  'featured snippets, people-also-ask, video, local',
+  'AI overviews in search results',
+  'Answers and citations in LLM assistants',
+  'SEO data source',
+  'SERP and AI-visibility data source',
+  'First-party search and analytics',
+  'last 28 days against the 28 days before',
+  'mix performance findings and an overall health score',
+]) {
+  if (!searchShared.includes(sentence)) {
+    fail(`skills/search-shared.md must lock the shared search rules: missing "${sentence}"`);
+  }
+}
+
+for (const [rel, needle] of [
+  ['skills/search-brief/SKILL.md', 'search-shared.md'],
+  ['skills/search-brief/SKILL.md', 'It does not use `<ops-record>`, `<write-rule>`, or `<quiet-when-empty>`'],
+  ['skills/seo-geo-review/SKILL.md', 'search-shared.md'],
+  ['skills/seo-geo-review/SKILL.md', 'Post or replace one comment'],
+  ['skills/seo-snapshot/SKILL.md', 'search-shared.md'],
+  ['skills/seo-snapshot/SKILL.md', 'Optional `<locale>` and `<region>` come from that shared table'],
+  ['skills/seo-snapshot/SKILL.md', 'estimated with low confidence'],
+  ['skills/seo-snapshot/SKILL.md', 'devops agent (security findings)'],
+  ['skills/seo-snapshot/SKILL.md', 'search-shared.md#serp-features'],
+  ['skills/seo-snapshot/SKILL.md', 'search-shared.md#answer-engine-visibility'],
+  ['skills/search-monitor/SKILL.md', 'search-shared.md'],
+  ['skills/search-monitor/SKILL.md', 'required only for `search-brief`'],
+  ['skills/search-monitor/SKILL.md', 'indexability status codes only'],
+  ['skills/search-monitor/SKILL.md', 'first-party search data'],
+  ['skills/search-monitor/SKILL.md', 'mark the run low confidence'],
+]) {
+  const text = read(rel);
+  if (!text.includes(needle)) {
+    fail(`${rel} must point at ${needle}`);
+  }
+}
+const assuranceSkill = read('skills/assurance/SKILL.md');
+if (assuranceSkill.includes('| Search |') || /run `?seo-geo-review/.test(assuranceSkill)) {
+  fail('skills/assurance/SKILL.md must not run seo-geo-review or carry a Search row');
+}
 for (const [rel, refuse] of [
   ['skills/brand-from-site/SKILL.md', 'Never edit an existing file'],
   ['skills/design-qa/SKILL.md', 'Comment on the ticket or pull request'],

@@ -4,6 +4,13 @@ Each folder under `skills/` is one playbook. This page is the list.
 
 `scripts/check-structure.js` fails when a folder here has no row, or a row points at a folder that is not there.
 
+A markdown file that sits directly under `skills/` (not in a folder) is a shared rule a family of playbooks points at. It is not a playbook, so it has no table row. The structure check indexes folders only for the playbook list, and it fails when a shared file here is missing from this page.
+
+| File | Used by |
+| --- | --- |
+| [search-shared.md](search-shared.md) | [`search-brief`](search-brief/SKILL.md), [`seo-snapshot`](seo-snapshot/SKILL.md), [`search-monitor`](search-monitor/SKILL.md), and [`seo-geo-review`](seo-geo-review/SKILL.md) |
+| [visual-craft.md](visual-craft.md) | [`mockup`](mockup/SKILL.md), [`design-handoff`](design-handoff/SKILL.md), and the spacing and alignment items in [`wireframes`](wireframes/SKILL.md) |
+
 ## Adoption
 
 Adoption playbooks (`init`, `gather`, `learn`) bring a repository into neat-os ([ADR-0002](../docs/decisions/0002-launch-skill-split.md)).
@@ -23,6 +30,7 @@ Adoption playbooks (`init`, `gather`, `learn`) bring a repository into neat-os (
 | [brand-board-from-assets](brand-board-from-assets/SKILL.md) | Builds a brand board in a new Figma file from brand asset files. Does not publish a library. |
 | [brand-from-site](brand-from-site/SKILL.md) | Captures a public website's brand into a new Figma file. Does not edit an existing file. |
 | [client-brief](client-brief/SKILL.md) | Assembles a high-level client brief from the private operations record. Includes no billing figures. |
+| [cve](cve/SKILL.md) | Reports a new advisory as a ticket, or re-aligns an existing CVE ticket with current alerts and lockfiles. Does not change a repository. |
 | [daily-burndown](daily-burndown/SKILL.md) | Writes the day's work digest into the private operations record and refreshes the in-flight board. |
 | [daily-digest](daily-digest/SKILL.md) | Turns the day's digest into a short end-of-day post and delivers it. |
 | [design-brief](design-brief/SKILL.md) | Collects brand, audience, format, deadline, and sources for a design request, and checks the asker's Figma seat. |
@@ -42,6 +50,10 @@ Adoption playbooks (`init`, `gather`, `learn`) bring a repository into neat-os (
 | [project-update](project-update/SKILL.md) | Writes a short project status from the operations record and live connectors. |
 | [release](release/SKILL.md) | Cuts a git-flow release on a product repository from the Release slot, then stops before the production deploy. Runs only when a person names it. |
 | [research-synthesis](research-synthesis/SKILL.md) | Turns interview notes into themes, sourced quotes, and opportunities. |
+| [search-brief](search-brief/SKILL.md) | Keyword, intent, SERP-feature, and answer-engine question brief for the UX agent before content work. |
+| [search-monitor](search-monitor/SKILL.md) | Scheduled search and answer-engine monitor for one public website. Compares this run with the last. Search only. |
+| [seo-geo-review](seo-geo-review/SKILL.md) | Search checklist on a product pull request that touches a public web page. The search agent runs it before release. |
+| [seo-snapshot](seo-snapshot/SKILL.md) | Writes an on-demand sourced search report for one website. Search only. Never invents a figure. |
 | [ticket](ticket/SKILL.md) | Creates or updates a Jira task, or a GitHub Issue in an OS repository, and writes nothing to the repository. |
 | [ux-audit](ux-audit/SKILL.md) | Reviews a whole user flow and reports ranked heuristic and accessibility findings. |
 | [wireframes](wireframes/SKILL.md) | Turns a brief into an information architecture package and a clickable greyscale wireframe. |
