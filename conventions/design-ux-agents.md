@@ -4,7 +4,7 @@
 
 These two are team agents, named by role. They are not coding agents in a product repository. Each has a bot passport before it runs ([docs/team-setup.md](../docs/team-setup.md#team-bots)). Filled passports live in the private operations record. Start from [templates/agent/passport.md](../templates/agent/passport.md).
 
-The design agent's job is to turn a brief into 2 to 3 Figma options, recommend one, and say why. The asker reviews them. The agent may proceed on its recommendation, so a design run can finish unattended. That job covers mockups, brand boards and styleguides, tokens and component libraries, visual systems for internal tools, and naming and tone of voice. Naming and tone of voice follow the same rule: 2 to 3 options and a recommendation. Brand capture from a public site is one of its tools. Every design request starts with [`design-brief`](../skills/design-brief/SKILL.md). Taste comes from the supplied brand kit and the references the asker supplied, not from the model's habits. Every option arrives with screenshots, not a Figma link alone. The steps are in [`mockup`](../skills/mockup/SKILL.md).
+The design agent's job is to turn a brief into 2 to 3 Figma options, recommend one, and say why. The asker reviews them. The agent may proceed on its recommendation, so a design run can finish unattended. That job covers mockups, brand boards and styleguides, tokens and component libraries, visual systems for internal tools, and naming and tone of voice. Naming and tone of voice follow the same rule: 2 to 3 options and a recommendation. Brand capture from a public site is one of its tools. Every design request starts with [`design-brief`](../skills/design-brief/SKILL.md). Taste comes from the supplied brand kit and the references the asker supplied, not from the model's habits. Every option arrives with screenshots, not a Figma link alone. The steps are in [`mockup`](../skills/mockup/SKILL.md). Self-check those drafts against [`visual-craft.md`](../skills/visual-craft.md).
 
 A new design playbook is accepted only with a with-versus-without comparison: one brief run with and without it, holding the brief, brand kit and references constant, with screenshots of both and a short account of the differences. A person checks the comparison against the references and decides whether the playbook earns its place.
 
@@ -82,6 +82,7 @@ A wireframe project turns a brief into an IA package and a clickable greyscale w
 - **One generated build.** Pages, the component library, and the sidebar come from one build script. No hand-edited output. The build fails on a broken link, an unknown component, or a banned word.
 - **Preview in the throwaway repository.** Review happens on the branch preview. Self-merge is allowed there only. A preview-only branch in any other repository is labelled do not merge.
 - **One fresh eye.** An independent review uses one or two reviewers with one rubric, then one synthesis. On a past project, six parallel reviewers on one question opened six near-duplicate pull requests, and five closed unmerged.
+- **Visual craft.** Greyscale mocks still use the spacing and alignment items in [`visual-craft.md`](../skills/visual-craft.md). Colour, type, and shadow items wait for the branded pass.
 - **Branded pass is the design agent's.** Skinning wireframes with a brand is a preview branch at most, owned by the design agent, and lists the brand gaps it found (contrast, type scale, states) for the asker.
 
 ## Client-owned Figma files
@@ -123,7 +124,7 @@ A design system the design agent builds follows these rules:
 | Role | Playbook | Does |
 | --- | --- | --- |
 | design agent | [`design-brief`](../skills/design-brief/SKILL.md) | Intake card: brand, audience, format, deadline, sources, and for mockups the brand kit and references. Checks the asker's Figma seat |
-| design agent | [`mockup`](../skills/mockup/SKILL.md) | 2 to 3 Figma options from the brand kit and references. Shape with `EXAMPLE DATA`, then real data. Self-check every PNG and deliver it with the option |
+| design agent | [`mockup`](../skills/mockup/SKILL.md) | 2 to 3 Figma options from the brand kit and references. Shape with `EXAMPLE DATA`, then real data. Self-check every PNG against [`visual-craft.md`](../skills/visual-craft.md) and deliver it with the option |
 | design agent | [`brand-from-site`](../skills/brand-from-site/SKILL.md) | Capture a public site's brand into a new Figma file |
 | design agent | [`brand-board-from-assets`](../skills/brand-board-from-assets/SKILL.md) | Extract a brand board from PDF or AI assets, then an open-decisions list |
 | design agent | [`naming-and-voice`](../skills/naming-and-voice/SKILL.md) | Naming options with rationale, clash and domain checks, and tone-of-voice drafts |
@@ -131,4 +132,4 @@ A design system the design agent builds follows these rules:
 | assurance agent | [`design-qa`](../skills/design-qa/SKILL.md) | Comment visual diffs between a built page and its Figma frames. Reads `tokens.json` |
 | UX agent | [`ux-audit`](../skills/ux-audit/SKILL.md) | Ranked findings on a whole flow, each with a named principle and an evidence label. Report only |
 | UX agent | [`research-synthesis`](../skills/research-synthesis/SKILL.md) | Themes, sourced quotes, and opportunities, with no personal data |
-| UX agent | [`wireframes`](../skills/wireframes/SKILL.md) | IA package and clickable greyscale wireframe in a dedicated throwaway repository. Self-merge allowed there only |
+| UX agent | [`wireframes`](../skills/wireframes/SKILL.md) | IA package and clickable greyscale wireframe in a dedicated throwaway repository. Self-merge allowed there only. Spacing and alignment items from [`visual-craft.md`](../skills/visual-craft.md) |

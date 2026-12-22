@@ -12,7 +12,7 @@
 
 A product repository tags its release with the `release` playbook ([../skills/release/SKILL.md](../skills/release/SKILL.md)).
 
-Agents branch from `develop` and open PRs **into `develop` only**. Humans merge. When the ticket is a GitHub Issue, the pull request that targets `develop` includes `Closes #<n>` in its body ([tickets.md](tickets.md)).
+Agents branch from `develop` and open PRs **into `develop` only**. Humans merge. An agent merges a specific, named pull request only when a person explicitly asks it to in chat, within its passport's human gates ([keep-human-gates](../principles/keep-human-gates.md)). It checks branch protection and the required CI first, unless that person explicitly says otherwise. It never merges on its own initiative, from a routine or queue, or because another agent asked. When the ticket is a GitHub Issue, the pull request that targets `develop` includes `Closes #<n>` in its body ([tickets.md](tickets.md)).
 
 ### PR titles
 
@@ -71,9 +71,9 @@ Example, one feature in four steps. `GH-42` is the placeholder key from [tickets
 [GH-42] (4/4) chore: Prepare the release               feature/gh-42-4-release → feature/gh-42-3-docs
 ```
 
-Humans merge every PR in the stack, steps included; review happens per step and the feature-branch merge is the final gate. Nothing in a stack targets `main`.
+Humans merge every PR in the stack, steps included, or explicitly ask an agent in chat to merge a named step under the rule above; review happens per step and the feature-branch merge is the final gate. Nothing in a stack targets `main`.
 
-**A pending merge never blocks the next step.** Waiting on a person, such as a pending merge or review, never blocks. Red always does ([red-is-a-stop](../principles/red-is-a-stop.md)). The agent branches step *n+1* from the head of step *n* as soon as step *n* is merge-ready (PR open, CI green, evidence posted) and continues. When any step in a stack goes red, the agent fixes that step before adding or rebasing any step above it. Steps below the red one are unaffected. A step that merged on green and later goes red counts as red on its target branch. Red on `develop` remains the first task. When step *n* merges, the agent rebases the open steps above it that are not stacked on red. When `develop` moves and is green, it merges `develop` into the feature branch and rebases the steps that are not stacked on red. Keeping a stack merge-ready is agent work; pressing merge is not.
+**A pending merge never blocks the next step.** Waiting on a person, such as a pending merge or review, never blocks. Red always does ([red-is-a-stop](../principles/red-is-a-stop.md)). The agent branches step *n+1* from the head of step *n* as soon as step *n* is merge-ready (PR open, CI green, evidence posted) and continues. When any step in a stack goes red, the agent fixes that step before adding or rebasing any step above it. Steps below the red one are unaffected. A step that merged on green and later goes red counts as red on its target branch. Red on `develop` remains the first task. When step *n* merges, the agent rebases the open steps above it that are not stacked on red. When `develop` moves and is green, it merges `develop` into the feature branch and rebases the steps that are not stacked on red. Keeping a stack merge-ready is agent work; pressing merge is not, unless a person explicitly asks for that named pull request.
 
 Why a red step stops the steps above it: [ADR-0024](../docs/decisions/0024-red-stops-a-stack.md).
 
