@@ -133,3 +133,4 @@ A design system the design agent builds follows these rules:
 | UX agent | [`ux-audit`](../skills/ux-audit/SKILL.md) | Ranked findings on a whole flow, each with a named principle and an evidence label. Report only |
 | UX agent | [`research-synthesis`](../skills/research-synthesis/SKILL.md) | Themes, sourced quotes, and opportunities, with no personal data |
 | UX agent | [`wireframes`](../skills/wireframes/SKILL.md) | IA package and clickable greyscale wireframe in a dedicated throwaway repository. Self-merge allowed there only. Spacing and alignment items from [`visual-craft.md`](../skills/visual-craft.md) |
+| search agent | [`search-brief`](../skills/search-brief/SKILL.md) | Target terms, intent, SERP features, and questions for the UX agent. Inputs only |
