@@ -29,7 +29,7 @@ Turn a filled intake card into 2 to 3 Figma options. Follow [conventions/design-
 3. Shape the layout with `EXAMPLE DATA`. Then replace it with real data the asker supplied. Label anything still guessed as `EXAMPLE DATA` or unverified. Do not invent copy or figures ([never-invent-facts](../../principles/never-invent-facts.md)).
 4. Create a **new** Figma file, or draft in a file this run created. Set the file name at creation. The Figma connector cannot rename a file. Do not edit a client-owned file unless the card records the asker's explicit say-so for that file. Then work on a duplicated page or a branch and log what changed ([Client-owned Figma files](../../conventions/design-ux-agents.md#client-owned-figma-files)). Never publish a library.
 5. Produce 2 to 3 options. Recommend one and say why. The asker reviews them. When the asker does not choose, proceed on the recommendation and say so. Do not send anything to a client.
-6. Export PNGs. Connector screenshots cap at 1024px; do not treat those as full-resolution proof. Self-check every PNG for overlaps, clipping, 8px grid alignment, and laptop readability before handover. Deliver every option with its PNG screenshots, its Figma link, and links to the references it uses. A Figma link alone is not a delivery.
+6. Export PNGs. Connector screenshots cap at 1024px; do not treat those as full-resolution proof. Self-check every PNG for overlaps, clipping, and laptop readability, then against [visual-craft.md](../visual-craft.md), before handover. Deliver every option with its PNG screenshots, its Figma link, and links to the references it uses. A Figma link alone is not a delivery.
 
 ## Stop
 
