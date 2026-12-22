@@ -99,10 +99,12 @@ Deferred: the message shown when the payment provider rejects a card.
 | operations lead | The role that owns the private operations record, including the bids register | "chief of staff" as a second name, a person's name, a bot name |
 | design agent | The team agent whose job is to turn a brief into 2 to 3 Figma options and recommend one | a bot name |
 | UX agent | The team agent whose job is UX audit, research synthesis, and information architecture with clickable wireframes | a bot name |
+| search agent | The team agent whose job is search engines and answer engines: briefs, the pull request checklist, snapshots, and monitoring | a bot name |
+| devops agent | The team agent whose job is uptime, hosting, performance, and Core Web Vitals | a bot name |
 | client lead | The person who may send work to that client, and who may approve edits to that client's design system | a person's name |
 | prose comment | A comment a person reads to understand the code. The rule is [code-comments.md](code-comments.md) | ticket or review narrative in the file |
 
-The roles in this repository are maintainer, PR author, reviewer, director, asker, operations lead, client lead, code agent, assurance agent, design agent, and UX agent. When a sentence is about a role, name the role.
+The roles in this repository are maintainer, PR author, reviewer, director, asker, operations lead, client lead, code agent, assurance agent, design agent, UX agent, search agent, and devops agent. When a sentence is about a role, name the role.
 
 ## What the check enforces
 

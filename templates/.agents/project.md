@@ -63,6 +63,17 @@ Read by the `release` playbook ([neat-os skills/release/SKILL.md](https://github
 - Notes surface: awaiting interview
 - Compose service: awaiting interview
 
+## Search
+
+Asked by `gather` on a project with a public web front end. **Links and values only.** The client lead decides robots and AI crawler policy, and the `llms.txt` opt-in. An agent never decides them. Write `none` when the project has no public web front end. Search playbooks read this slot ([neat-os skills/search-shared.md](https://github.com/shedcollective/neat-os/blob/develop/skills/search-shared.md#project-slots)).
+
+- Canonical host: awaiting interview
+- Locales and regions: awaiting interview
+- Sitemap path: awaiting interview
+- Robots and AI crawler policy: awaiting interview
+- `llms.txt` opt-in (yes or no): awaiting interview
+- Current search brief or IA plan: awaiting interview
+
 ## Company knowledge
 
 How this project consumes neat-os (resolve and stop at the first hit: `NEAT_OS_ROOT`, then `github:shedcollective/neat-os#vX.Y.Z` or `file:../neat-os` → `node_modules/`, then Composer `shedcollective/neat-os` → `vendor/` which is PHP metadata only and does not ship skills/templates, then sibling `../neat-os`). Do not search the public web for neat-os. Do not copy skills into this repo. {{to confirm}}
