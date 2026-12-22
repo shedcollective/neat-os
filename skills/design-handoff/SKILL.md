@@ -23,7 +23,7 @@ Hand a chosen option to engineering. Follow [conventions/design-ux-agents.md](..
 
 ## Steps
 
-1. Collect the Figma link, the self-checked PNGs, a short spec, and the open decisions. Set any new Figma file's name at creation; the connector cannot rename it.
+1. Collect the Figma link, the PNGs self-checked against [visual-craft.md](../visual-craft.md), a short spec, and the open decisions. Set any new Figma file's name at creation; the connector cannot rename it.
 2. Put that bundle on the Jira ticket: Figma links in the ticket, PNG or JPG exports as attachments, and the decided outcome in the ticket body via [`ticket`](../ticket/SKILL.md). The shape is [conventions/ticket-content.md](../../conventions/ticket-content.md). Do not invent a second ticket shape. If there is no ticket yet and engineering must build from the spec, create one with the asker's approval. If the connector cannot attach a file, name each file in the ticket and ask the asker to attach it.
 3. Do not open a pull request to the private operations record for the handoff, locked choices, open decisions, or a Figma index. That history stays on the ticket and in Figma.
 4. When an engineer records a build decision, mirror it back into a Figma file this run owns. Not into a client-owned file unless the asker says so for that file ([Client-owned Figma files](../../conventions/design-ux-agents.md#client-owned-figma-files)).

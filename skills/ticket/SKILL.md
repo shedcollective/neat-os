@@ -60,8 +60,8 @@ The shape, the acceptance criteria rule, and the tone rules are locked in [conve
 
 5. **Draft the ticket** in the section order from the convention, matching its Example. Then check it against the convention before showing it to anyone:
    - Title under 70 characters, sentence case, names the outcome for a new capability or the breakage for a fix or bug.
-   - Every acceptance criterion starts "Done when" and a non-developer could check it.
-   - Standing acceptance criteria from the Tickets slot appended.
+   - Every acceptance criterion starts "Done when", is verifiable by the team against the build or UAT before handoff, and is proportional to the ticket.
+   - Relevant standing acceptance criteria from the Tickets slot appended.
    - Client vocabulary from the Tickets slot used (UAT, not staging, if that is what the client says).
    - No technical design, no agent process, no filler words from the convention's list, no emoji, no placeholder.
    - The body is only the decided outcome: no original request text, meeting discussion, options considered, attributions, or history of how the decision was reached.

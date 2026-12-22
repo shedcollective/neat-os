@@ -4,7 +4,12 @@ Each folder under `skills/` is one playbook. This page is the list.
 
 `scripts/check-structure.js` fails when a folder here has no row, or a row points at a folder that is not there.
 
-Search playbooks share [search-shared.md](search-shared.md). That file is reference, not a playbook, so it has no table row.
+A markdown file that sits directly under `skills/` (not in a folder) is a shared rule a family of playbooks points at. It is not a playbook, so it has no table row. The structure check indexes folders only for the playbook list, and it fails when a shared file here is missing from this page.
+
+| File | Used by |
+| --- | --- |
+| [search-shared.md](search-shared.md) | [`search-brief`](search-brief/SKILL.md), [`seo-snapshot`](seo-snapshot/SKILL.md), [`search-monitor`](search-monitor/SKILL.md), and [`seo-geo-review`](seo-geo-review/SKILL.md) |
+| [visual-craft.md](visual-craft.md) | [`mockup`](mockup/SKILL.md), [`design-handoff`](design-handoff/SKILL.md), and the spacing and alignment items in [`wireframes`](wireframes/SKILL.md) |
 
 ## Adoption
 
