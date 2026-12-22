@@ -47,7 +47,7 @@ Read by the `ticket` playbook when it creates or enhances a ticket. The shape an
 - Ticket site URL (Jira site, or the GitHub repo for an OS repo): awaiting interview
 - Default labels or components on a new ticket: awaiting interview
 - Client vocabulary (the client's names for environments, features, roles; e.g. "UAT" not "staging"): awaiting interview
-- Standing acceptance criteria every ticket carries (each starting "Done when"): awaiting interview
+- Standing acceptance criteria (each starting "Done when", applied where relevant, verifiable before handoff): awaiting interview
 
 ## Release
 
