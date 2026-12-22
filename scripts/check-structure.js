@@ -51,6 +51,7 @@ const required = [
   'docs/decisions/README.md',
   'docs/decisions/0000-template.md',
   'skills/README.md',
+  'skills/visual-craft.md',
   'skills/init/SKILL.md',
   'skills/init/scripts/copy-templates.sh',
   'skills/init/scripts/resolve-consume.sh',
@@ -261,6 +262,27 @@ assertPlaybookListCase(
 const playbookProblems = playbookListProblems(read('skills/README.md'), skillNames);
 if (playbookProblems.length) {
   fail(playbookProblems.join('\n'));
+}
+
+// Shared markdown files that sit directly under skills/ (not playbook
+// folders) are indexed on skills/README.md. They are not playbooks, so they
+// have no `| [name](name/SKILL.md) |` row. Folders stay the playbook list.
+const skillSharedFiles = fs
+  .readdirSync(skillsDir, { withFileTypes: true })
+  .filter((d) => d.isFile() && d.name.endsWith('.md') && d.name !== 'README.md')
+  .map((d) => d.name)
+  .sort();
+const skillsIndex = read('skills/README.md');
+for (const file of skillSharedFiles) {
+  if (!skillsIndex.includes(`(${file})`)) {
+    fail(`skills/README.md does not list shared file ${file}`);
+  }
+}
+
+for (const rel of ['skills/mockup/SKILL.md', 'skills/design-handoff/SKILL.md', 'skills/wireframes/SKILL.md']) {
+  if (!read(rel).includes('visual-craft.md')) {
+    fail(`${rel} must point at skills/visual-craft.md`);
+  }
 }
 
 // ticket writes to the ticket system only (ADR-0012): no script of its own,
